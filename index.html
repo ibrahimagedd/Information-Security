@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybersecurity Audit Checklist – Delta Meridian Bank</title>
+<style>
+  :root{--navy:#14213d;--blue:#1f4e8c;--bg:#f4f6fa;--card:#fff;--line:#dde3ec;--text:#1c2330;--muted:#5f6b7c;
+        --high:#c0392b;--med:#d68910;--low:#2e8b57;--met:#2e8b57;--partial:#d68910;--notmet:#c0392b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5}
+  header{background:var(--navy);color:#fff;padding:18px 28px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .langbtn{background:#fff;color:var(--navy);border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:14px;white-space:nowrap}
+  html[dir=rtl] body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif}
+  header h1{margin:0;font-size:22px}
+  header .sub{opacity:.8;font-size:13.5px;margin-top:2px}
+  .wrap{max-width:1150px;margin:0 auto;padding:18px 20px 60px}
+  .tabs{display:flex;gap:6px;margin-bottom:14px}
+  .tab{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--muted)}
+  .tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .stat b{display:block;font-size:22px}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  .bar{height:8px;background:#e6eaf1;border-radius:5px;overflow:hidden;margin:4px 0 14px}
+  .bar i{display:block;height:100%;background:var(--met);width:0;transition:width .3s}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .tools input[type=search]{flex:1;min-width:200px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+  .tools select{padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .tools label{font-size:14px;display:flex;align-items:center;gap:5px;cursor:pointer}
+  .btn{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:13.5px}
+  .btn:hover{background:#eef2f8}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .chip{border:1px solid var(--line);background:#fff;padding:5px 11px;border-radius:20px;cursor:pointer;font-size:13px}
+  .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  h2.dom{font-size:17px;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:4px;margin:26px 0 10px}
+  .item{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--line);border-radius:10px;margin-bottom:10px}
+  .item.met{border-inline-start-color:var(--met);opacity:.6}
+  .item.partial{border-inline-start-color:var(--partial)}
+  .item.notmet{border-inline-start-color:var(--notmet)}
+  .head{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;cursor:pointer}
+  .id{font-weight:700;color:var(--blue);min-width:62px;font-size:13.5px;padding-top:1px}
+  .tl{flex:1;font-weight:600}
+  .badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+  .b{font-size:11.5px;padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+  .r-High{background:#fbe5e2;color:var(--high)} .r-Medium{background:#fdf0d8;color:#a46a07} .r-Low{background:#e1f3e8;color:var(--low)}
+  .u{background:#e8eef8;color:var(--blue)}
+  .s-met{background:#e1f3e8;color:var(--met)} .s-partial{background:#fdf0d8;color:#a46a07} .s-notmet{background:#fbe5e2;color:var(--notmet)} .s-none{background:#eef0f3;color:var(--muted)}
+  .body{display:none;padding-block:0 14px;padding-inline:86px 14px}
+  .item.open .body{display:block}
+  .row{margin:8px 0}
+  .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+  .q{background:#f3f6fb;border-inline-start:3px solid var(--blue);padding:8px 12px;border-radius:4px}
+  ul{margin:4px 0 0 0;padding-inline-start:20px}
+  .ref{display:inline-block;margin:3px 5px 0 0;padding:3px 9px;border-radius:6px;background:#eaf0fa;color:var(--blue);border:1px solid #cfdcf0;font-size:12.5px;cursor:pointer;position:relative}
+  .ref:hover{background:#d9e5f7}
+  .tip{display:none;position:absolute;z-index:20;inset-inline-start:0;top:115%;width:320px;background:var(--navy);color:#fff;padding:9px 11px;border-radius:8px;font-size:12.5px;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .ref:hover .tip{display:block}
+  .lec{font-size:13px;color:var(--muted);font-style:italic}
+  .status{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .status button{border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:7px;cursor:pointer;font-size:13px}
+  .status button.on.met{background:var(--met);color:#fff;border-color:var(--met)}
+  .status button.on.partial{background:var(--partial);color:#fff;border-color:var(--partial)}
+  .status button.on.notmet{background:var(--notmet);color:#fff;border-color:var(--notmet)}
+  textarea{width:100%;min-height:52px;border:1px solid var(--line);border-radius:7px;padding:7px;font:inherit;font-size:13.5px;margin-top:4px}
+  .modal-bg{display:none;position:fixed;inset:0;background:rgba(10,20,40,.45);z-index:50;align-items:center;justify-content:center}
+  .modal-bg.show{display:flex}
+  .modal{background:#fff;max-width:520px;width:92%;border-radius:12px;padding:20px 22px}
+  .modal h3{margin:0 0 4px;color:var(--navy)}
+  .modal .std{color:var(--muted);font-size:13px;margin-bottom:10px}
+  .modal .how{font-size:12.5px;color:var(--muted);margin-top:10px}
+  .modal a{color:var(--blue);font-weight:600}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px}
+  th{background:var(--navy);color:#fff;text-align:start;padding:9px 10px;font-weight:600}
+  td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+  tr.p0 td:first-child{border-inline-start:5px solid var(--high)} tr.p1 td:first-child{border-inline-start:5px solid #e67e22}
+  tr.p2 td:first-child{border-inline-start:5px solid var(--med)} tr.p3 td:first-child{border-inline-start:5px solid var(--low)}
+  .note{font-size:13px;color:var(--muted);margin:6px 0 14px}
+  .empty{padding:30px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:10px}
+  .legend{font-size:12.5px;color:var(--muted);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+  @media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.body{padding-inline-start:14px}}
+  @media print{header,.tabs,.tools,.chips,.no-print{display:none!important}body{background:#fff}#checklistView{display:none!important}#planView{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 data-i18n="title">Cybersecurity Audit Checklist</h1>
+  <div class="sub" data-i18n="sub">Client: Delta Meridian Bank (fictional retail &amp; commercial bank, Egypt / GCC) · Standards: PCI DSS v4.0.1 · ISO/IEC 27001:2022 · NIST CSF 2.0 · NIST SP 800-53 Rev. 5</div></div>
+  <button class="langbtn" id="langBtn">العربية</button>
+</header>
+
+<div class="wrap">
+  <div class="tabs">
+    <div class="tab on" data-v="checklist" data-i18n="tabChecklist">Audit Checklist</div>
+    <div class="tab" data-v="plan" data-i18n="tabPlan">Prioritized Action Plan</div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+  <div class="bar"><i id="progress"></i></div>
+
+  <!-- CHECKLIST VIEW -->
+  <div id="checklistView">
+    <div class="tools">
+      <input type="search" id="search" placeholder="Search items, questions or controls (e.g. MFA, 8.4.2, SC-7)…">
+      <select id="riskF"><option value="" data-i18n="allRisk">All risk levels</option><option value="High" data-r="High">High</option><option value="Medium" data-r="Medium">Medium</option><option value="Low" data-r="Low">Low</option></select>
+      <label><input type="checkbox" id="hideMet"> <span data-i18n="hideMet">Hide completed</span></label>
+      <button class="btn" id="expandAll" data-i18n="expand">Expand all</button>
+      <button class="btn" id="collapseAll" data-i18n="collapse">Collapse all</button>
+      <button class="btn" id="reset" data-i18n="reset">Reset audit</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="list"></div>
+  </div>
+
+  <!-- ACTION PLAN VIEW -->
+  <div id="planView" style="display:none">
+    <h2 style="margin:6px 0 2px;color:var(--navy)" data-i18n="planTitle">Prioritized List of Unresolved Security Gaps</h2>
+    <div class="note" data-i18n="planNote">Includes every item marked <b>Not met</b> or <b>Partially met</b>, ordered by urgency (highest first), then by risk. Items not yet assessed are listed separately.</div>
+    <div class="no-print" style="margin-bottom:12px;display:flex;gap:8px">
+      <button class="btn" onclick="window.print()" data-i18n="print">Print / Save as PDF</button>
+      <button class="btn" id="csv" data-i18n="csv">Export CSV</button>
+    </div>
+    <div id="plan"></div>
+    <div id="pending"></div>
+  </div>
+
+  <div class="legend" data-i18n="legend">
+    <b>Rating scale.</b> Risk/Severity = likely business impact if the gap is exploited (High / Medium / Low).
+    Urgency = remediation timeline: Immediate (0–72 hrs) · High (1–2 Weeks) · Medium (1–3 Months) · Planned (3–6 Months).
+    Hover over a standard reference for a summary of the requirement; click it for the source document and where to find the control.
+    Requirement summaries are our own plain-language paraphrases. The official standard text is the authority.
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3 id="mTitle"></h3>
+    <div class="std" id="mStd"></div>
+    <div id="mSum"></div>
+    <div class="how" id="mHow"></div>
+    <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center">
+      <a id="mLink" target="_blank" rel="noopener" data-i18n="open">Open official source ↗</a>
+      <button class="btn" onclick="closeModal()" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---------- Standard references ----------
+// Summaries are our own plain-language paraphrase of each control, not quoted text.
+const SRC = {
+  PCI: { name: "PCI DSS v4.0.1", url: "https://www.pcisecuritystandards.org/document_library/", how: "Open the PCI DSS v4.0.1 document from the PCI SSC Document Library and search the requirement number." },
+  ISO: { name: "ISO/IEC 27001:2022 (Annex A)", url: "https://www.iso.org/standard/27001", how: "Annex A, Table A.1 lists the control. Implementation guidance for the same number is in ISO/IEC 27002:2022." },
+  CSF: { name: "NIST CSF 2.0", url: "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf", how: "Appendix A (CSF Core) of NIST CSWP 29. Search the subcategory ID in the PDF." },
+  SP: { name: "NIST SP 800-53 Rev. 5", url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf", how: "Chapter 3 control catalogue. Search the control ID in the PDF (e.g. \"SC-7 BOUNDARY PROTECTION\")." }
+};
+
+const REF = {
+  // PCI DSS v4.0.1
+  "PCI 1.2.1": ["PCI", "Network security control configuration standards", "Rules and configurations for firewalls and other network security controls must be defined, implemented and maintained."],
+  "PCI 1.3.1": ["PCI", "Inbound traffic to the CDE is restricted", "Only traffic that is actually needed may enter the cardholder data environment; everything else is denied."],
+  "PCI 2.2.1": ["PCI", "System configuration standards", "Hardening standards must exist for all system components, address known vulnerabilities and follow industry-accepted guidance."],
+  "PCI 2.2.7": ["PCI", "Non-console admin access is encrypted", "Any administrative access that is not at the physical console must use strong cryptography."],
+  "PCI 3.2.1": ["PCI", "Account data storage is kept to a minimum", "Store only the account data you need, for a defined retention period, and securely delete it after."],
+  "PCI 3.3.1": ["PCI", "No sensitive authentication data after authorization", "Full track data, CVV2 and PIN blocks must not be retained once the transaction is authorized."],
+  "PCI 3.4.1": ["PCI", "PAN masked when displayed", "Card numbers are masked on screens so only staff with a business need see more than the BIN and last four digits."],
+  "PCI 3.5.1": ["PCI", "PAN unreadable wherever stored", "Stored card numbers must be protected using strong cryptography, tokenization, truncation or keyed hashes."],
+  "PCI 3.6.1": ["PCI", "Key-protection procedures", "Keys that protect stored account data must be protected against disclosure and misuse, with access limited to the fewest custodians."],
+  "PCI 3.7.1": ["PCI", "Strong key generation", "Key management procedures must cover generation of strong cryptographic keys."],
+  "PCI 3.7.4": ["PCI", "Key changes at end of cryptoperiod", "Keys must be changed when they reach the end of their defined cryptoperiod."],
+  "PCI 4.2.1": ["PCI", "Strong cryptography for PAN over public networks", "Card data sent over open, public networks must use strong cryptography with trusted certificates and secure protocol versions only."],
+  "PCI 5.2.1": ["PCI", "Anti-malware deployed", "Anti-malware runs on all system components, except those documented as not at risk from malware."],
+  "PCI 5.3.1": ["PCI", "Anti-malware kept up to date", "The anti-malware solution and its signatures/definitions are kept current through automatic updates."],
+  "PCI 5.4.1": ["PCI", "Phishing protection", "Processes and automated mechanisms must detect and protect personnel against phishing attacks."],
+  "PCI 6.3.1": ["PCI", "Vulnerabilities identified and risk-ranked", "New security vulnerabilities are identified from reputable sources and each is assigned a risk ranking."],
+  "PCI 6.3.3": ["PCI", "Security patches installed promptly", "Critical security patches must be installed within one month of release."],
+  "PCI 6.4.2": ["PCI", "Automated protection for public web apps", "Public-facing web applications sit behind an automated technical solution (e.g. WAF) that detects and blocks web attacks."],
+  "PCI 7.2.2": ["PCI", "Access by job function and least privilege", "Access is assigned based on job classification and the least privileges needed to do the job."],
+  "PCI 7.2.4": ["PCI", "Six-monthly access review", "All user accounts and their access privileges are reviewed at least once every six months."],
+  "PCI 8.2.1": ["PCI", "Unique user IDs", "Every user gets a unique ID before being allowed access to system components or cardholder data."],
+  "PCI 8.2.6": ["PCI", "Inactive accounts removed", "User accounts inactive for more than 90 days are removed or disabled."],
+  "PCI 8.2.7": ["PCI", "Third-party remote access only when needed", "Accounts third parties use for remote support are enabled only for the time needed, disabled otherwise, and monitored while in use."],
+  "PCI 8.3.4": ["PCI", "Account lockout", "Repeated failed login attempts lock the account (no more than 10 attempts; lockout at least 30 minutes or until identity is confirmed)."],
+  "PCI 8.3.6": ["PCI", "Password length and complexity", "Passwords are at least 12 characters (8 if the system can't support 12) and contain both letters and numbers."],
+  "PCI 8.4.1": ["PCI", "MFA for admin access into the CDE", "Multi-factor authentication is required for all non-console administrative access into the CDE."],
+  "PCI 8.4.2": ["PCI", "MFA for all access into the CDE", "Multi-factor authentication is required for all access into the CDE, not only admins and not only remote users."],
+  "PCI 8.4.3": ["PCI", "MFA for remote network access", "MFA is required for all remote network access from outside the entity's network that could reach the CDE."],
+  "PCI 9.4.6": ["PCI", "Hard-copy media destroyed", "Paper containing cardholder data is cross-cut shredded, incinerated or pulped when no longer needed."],
+  "PCI 9.4.7": ["PCI", "Electronic media destroyed", "Electronic media with cardholder data is destroyed or rendered unrecoverable when no longer needed."],
+  "PCI 10.2.1": ["PCI", "Audit logs enabled", "Audit logs are enabled and active for all system components and cardholder data."],
+  "PCI 10.4.1": ["PCI", "Daily log review", "Security events and logs of critical systems are reviewed at least once a day."],
+  "PCI 10.5.1": ["PCI", "Log retention", "Audit logs are kept for at least 12 months, with the latest three months immediately available for analysis."],
+  "PCI 10.6.1": ["PCI", "Clock synchronization", "System clocks are synchronized using time-synchronization technology so log timestamps line up."],
+  "PCI 11.3.1": ["PCI", "Quarterly internal vulnerability scans", "Internal vulnerability scans run at least every three months; high-risk and critical findings are resolved and rescanned."],
+  "PCI 11.3.2": ["PCI", "Quarterly external ASV scans", "External scans are done at least every three months by a PCI-approved scanning vendor (ASV)."],
+  "PCI 11.4.2": ["PCI", "Annual internal penetration test", "Internal penetration testing is done at least once a year and after significant changes."],
+  "PCI 11.4.3": ["PCI", "Annual external penetration test", "External penetration testing is done at least once a year and after significant changes."],
+  "PCI 11.4.5": ["PCI", "Segmentation testing", "If segmentation is used to reduce PCI scope, it is tested at least annually to prove it isolates the CDE."],
+  "PCI 11.5.1": ["PCI", "Intrusion detection / prevention", "IDS/IPS techniques detect or prevent intrusions at the CDE perimeter and critical points inside it."],
+  "PCI 12.3.3": ["PCI", "Annual review of cipher suites and protocols", "Cryptographic cipher suites and protocols in use are documented and reviewed at least once every 12 months."],
+  "PCI 12.5.1": ["PCI", "Inventory of in-scope components", "An inventory of system components in PCI DSS scope, with a description of each one's function, is maintained and kept current."],
+  "PCI 12.6.1": ["PCI", "Security awareness programme", "A formal security awareness programme makes all personnel aware of the security policy and their role in protecting card data."],
+  "PCI 12.8.1": ["PCI", "List of third-party service providers", "A list is kept of all service providers that store, process or transmit account data or could affect its security."],
+  "PCI 12.8.2": ["PCI", "Written agreements with providers", "Written agreements with providers include their acknowledgement of responsibility for the security of account data."],
+  "PCI 12.8.3": ["PCI", "Due diligence before engagement", "An established due-diligence process is followed before engaging a new service provider."],
+  "PCI 12.8.4": ["PCI", "Annual monitoring of provider compliance", "A programme monitors each provider's PCI DSS compliance status at least once every 12 months."],
+  "PCI 12.8.5": ["PCI", "Responsibility matrix", "It is documented which PCI DSS requirements each provider manages, which the entity manages and which are shared."],
+  "PCI 12.10.1": ["PCI", "Incident response plan", "An incident response plan exists and is ready to activate in case of a suspected or confirmed incident."],
+  "PCI 12.10.2": ["PCI", "Annual IR plan review and test", "The incident response plan is reviewed, updated and tested at least once every 12 months."],
+  "PCI 12.10.4": ["PCI", "IR staff trained", "Personnel responsible for incident response are periodically trained on their duties."],
+
+  // ISO/IEC 27001:2022 Annex A
+  "ISO A.5.3": ["ISO", "Segregation of duties", "Conflicting duties and areas of responsibility are separated so one person cannot complete a sensitive action alone."],
+  "ISO A.5.9": ["ISO", "Inventory of information and other associated assets", "An inventory of information and associated assets, including owners, is developed and maintained."],
+  "ISO A.5.12": ["ISO", "Classification of information", "Information is classified by confidentiality, integrity, availability and stakeholder requirements."],
+  "ISO A.5.15": ["ISO", "Access control", "Rules for physical and logical access are set based on business and security requirements."],
+  "ISO A.5.16": ["ISO", "Identity management", "The full life cycle of identities is managed."],
+  "ISO A.5.17": ["ISO", "Authentication information", "Allocation and management of authentication information (passwords, tokens) is controlled."],
+  "ISO A.5.18": ["ISO", "Access rights", "Access rights are provisioned, reviewed, modified and removed in line with the access control policy."],
+  "ISO A.5.19": ["ISO", "Information security in supplier relationships", "Processes are defined to manage security risks from using suppliers' products or services."],
+  "ISO A.5.20": ["ISO", "Addressing information security within supplier agreements", "Relevant security requirements are agreed with each supplier based on the type of relationship."],
+  "ISO A.5.21": ["ISO", "Managing information security in the ICT supply chain", "Processes manage security risks in the ICT products and services supply chain."],
+  "ISO A.5.22": ["ISO", "Monitoring, review and change management of supplier services", "Supplier security practices and service delivery are regularly monitored, reviewed and evaluated."],
+  "ISO A.5.24": ["ISO", "Information security incident management planning and preparation", "Incident management processes, roles and responsibilities are planned and defined in advance."],
+  "ISO A.5.26": ["ISO", "Response to information security incidents", "Incidents are responded to according to the documented procedures."],
+  "ISO A.5.29": ["ISO", "Information security during disruption", "Security is maintained at an appropriate level during a disruption."],
+  "ISO A.5.30": ["ISO", "ICT readiness for business continuity", "ICT readiness is planned, implemented, maintained and tested against business continuity objectives."],
+  "ISO A.6.3": ["ISO", "Information security awareness, education and training", "Personnel receive appropriate awareness, education and training, with regular updates."],
+  "ISO A.6.7": ["ISO", "Remote working", "Security measures are in place when personnel work remotely."],
+  "ISO A.7.2": ["ISO", "Physical entry", "Secure areas are protected by appropriate entry controls and access points."],
+  "ISO A.7.14": ["ISO", "Secure disposal or re-use of equipment", "Storage media are checked so sensitive data and licensed software are removed or securely overwritten before disposal or re-use."],
+  "ISO A.8.2": ["ISO", "Privileged access rights", "Allocation and use of privileged access rights are restricted and managed."],
+  "ISO A.8.5": ["ISO", "Secure authentication", "Secure authentication technologies and procedures are implemented based on access restrictions."],
+  "ISO A.8.7": ["ISO", "Protection against malware", "Protection against malware is implemented and supported by user awareness."],
+  "ISO A.8.8": ["ISO", "Management of technical vulnerabilities", "Information about technical vulnerabilities is obtained, exposure evaluated and appropriate measures taken."],
+  "ISO A.8.9": ["ISO", "Configuration management", "Security configurations of hardware, software, services and networks are established, documented, monitored and reviewed."],
+  "ISO A.8.10": ["ISO", "Information deletion", "Information is deleted when no longer required."],
+  "ISO A.8.11": ["ISO", "Data masking", "Data masking is used according to the access control policy and business requirements."],
+  "ISO A.8.12": ["ISO", "Data leakage prevention", "Data leakage prevention measures are applied to systems, networks and devices that handle sensitive information."],
+  "ISO A.8.13": ["ISO", "Information backup", "Backup copies of information, software and systems are maintained and regularly tested."],
+  "ISO A.8.15": ["ISO", "Logging", "Logs recording activities, exceptions, faults and other relevant events are produced, stored, protected and analysed."],
+  "ISO A.8.16": ["ISO", "Monitoring activities", "Networks, systems and applications are monitored for anomalous behaviour and appropriate action taken."],
+  "ISO A.8.17": ["ISO", "Clock synchronization", "Clocks of information processing systems are synchronized to approved time sources."],
+  "ISO A.8.20": ["ISO", "Networks security", "Networks and network devices are secured, managed and controlled to protect information in systems and applications."],
+  "ISO A.8.22": ["ISO", "Segregation of networks", "Groups of information services, users and systems are segregated in the organization's networks."],
+  "ISO A.8.24": ["ISO", "Use of cryptography", "Rules for effective use of cryptography, including cryptographic key management, are defined and implemented."],
+  "ISO A.8.26": ["ISO", "Application security requirements", "Security requirements are identified, specified and approved when developing or acquiring applications."],
+  "ISO A.8.33": ["ISO", "Test information", "Test information is appropriately selected, protected and managed."],
+
+  // NIST CSF 2.0
+  "CSF PR.AA-01": ["CSF", "Identities and credentials are managed", "Identities and credentials for authorized users, services and hardware are managed by the organization."],
+  "CSF PR.AA-03": ["CSF", "Users, services and hardware are authenticated", "Users, services and hardware are authenticated."],
+  "CSF PR.AA-05": ["CSF", "Least privilege and separation of duties", "Access permissions are defined, managed, enforced and reviewed using least privilege and separation of duties."],
+  "CSF PR.AA-06": ["CSF", "Physical access is managed", "Physical access to assets is managed, monitored and enforced according to risk."],
+  "CSF PR.AT-01": ["CSF", "Awareness and training", "Personnel are given awareness and training so they can do general tasks with cybersecurity risks in mind."],
+  "CSF PR.DS-01": ["CSF", "Data-at-rest protected", "The confidentiality, integrity and availability of data at rest are protected."],
+  "CSF PR.DS-02": ["CSF", "Data-in-transit protected", "The confidentiality, integrity and availability of data in transit are protected."],
+  "CSF PR.DS-10": ["CSF", "Data-in-use protected", "The confidentiality, integrity and availability of data in use are protected."],
+  "CSF PR.DS-11": ["CSF", "Backups", "Backups of data are created, protected, maintained and tested."],
+  "CSF PR.PS-01": ["CSF", "Configuration management", "Configuration management practices are established and applied."],
+  "CSF PR.PS-02": ["CSF", "Software maintained, replaced, removed", "Software is maintained, replaced and removed commensurate with risk."],
+  "CSF PR.IR-01": ["CSF", "Networks protected from unauthorized access", "Networks and environments are protected from unauthorized logical access and usage."],
+  "CSF PR.IR-04": ["CSF", "Adequate capacity for availability", "Adequate resource capacity to ensure availability is maintained."],
+  "CSF ID.AM-01": ["CSF", "Hardware inventory", "Inventories of hardware managed by the organization are maintained."],
+  "CSF ID.AM-02": ["CSF", "Software and services inventory", "Inventories of software, services and systems managed by the organization are maintained."],
+  "CSF ID.AM-08": ["CSF", "Asset life cycle", "Systems, hardware, software, services and data are managed throughout their life cycles."],
+  "CSF ID.RA-01": ["CSF", "Vulnerabilities identified", "Vulnerabilities in assets are identified, validated and recorded."],
+  "CSF DE.CM-01": ["CSF", "Networks monitored", "Networks and network services are monitored to find potentially adverse events."],
+  "CSF DE.CM-09": ["CSF", "Computing environments monitored", "Computing hardware, software, runtime environments and their data are monitored for potentially adverse events."],
+  "CSF RS.MA-01": ["CSF", "IR plan executed", "The incident response plan is executed in coordination with relevant third parties once an incident is declared."],
+  "CSF RC.RP-01": ["CSF", "Recovery plan executed", "The recovery portion of the incident response plan is executed once initiated."],
+  "CSF GV.SC-05": ["CSF", "Supplier contract requirements", "Cybersecurity supply chain requirements are established, prioritized and included in contracts with suppliers."],
+  "CSF GV.SC-06": ["CSF", "Supplier due diligence", "Planning and due diligence are performed before entering formal supplier relationships."],
+  "CSF GV.SC-07": ["CSF", "Supplier risk monitoring", "Supplier risks are understood, recorded, prioritized, assessed, responded to and monitored over the relationship."],
+  "CSF GV.SC-08": ["CSF", "Suppliers in incident planning", "Relevant suppliers are included in incident planning, response and recovery activities."],
+
+  // NIST SP 800-53 Rev. 5
+  "SP AC-2": ["SP", "Account Management", "Accounts are defined, approved, created, monitored, reviewed and disabled through a managed process."],
+  "SP AC-5": ["SP", "Separation of Duties", "Duties are identified, documented and separated so no single person can misuse the system without collusion."],
+  "SP AC-6": ["SP", "Least Privilege", "Only the access needed to do assigned tasks is allowed."],
+  "SP AC-6(5)": ["SP", "Least Privilege | Privileged Accounts", "Privileged accounts are restricted to specific, named personnel or roles."],
+  "SP AC-6(9)": ["SP", "Least Privilege | Log Use of Privileged Functions", "The execution of privileged functions is logged."],
+  "SP AC-17": ["SP", "Remote Access", "Each type of remote access is documented, has usage restrictions and is authorized before connections are allowed."],
+  "SP AT-2": ["SP", "Literacy Training and Awareness", "Users get security and privacy awareness training, including on social engineering and phishing."],
+  "SP AU-2": ["SP", "Event Logging", "The event types the system must be able to log are identified and logging is enabled for them."],
+  "SP AU-6": ["SP", "Audit Record Review, Analysis, and Reporting", "Audit records are reviewed and analysed for signs of inappropriate or unusual activity and findings are reported."],
+  "SP AU-11": ["SP", "Audit Record Retention", "Audit records are retained for a defined period to support investigations and regulatory needs."],
+  "SP CA-8": ["SP", "Penetration Testing", "Penetration testing is conducted on defined systems at a defined frequency."],
+  "SP CM-2": ["SP", "Baseline Configuration", "A current baseline configuration is developed, documented and maintained under configuration control."],
+  "SP CM-8": ["SP", "System Component Inventory", "An accurate, current inventory of system components is developed and documented."],
+  "SP CP-4": ["SP", "Contingency Plan Testing", "The contingency plan is tested to determine its effectiveness and readiness."],
+  "SP CP-9": ["SP", "System Backup", "Backups of user data, system data and documentation are taken and their confidentiality and integrity protected."],
+  "SP CP-10": ["SP", "System Recovery and Reconstitution", "The system can be recovered and reconstituted to a known state after disruption or failure."],
+  "SP IA-2": ["SP", "Identification and Authentication (Organizational Users)", "Organizational users are uniquely identified and authenticated."],
+  "SP IA-2(1)": ["SP", "IA-2 | MFA to Privileged Accounts", "Multi-factor authentication is implemented for access to privileged accounts."],
+  "SP IA-5": ["SP", "Authenticator Management", "Authenticators (passwords, tokens, keys) are managed, including strength, change and protection rules."],
+  "SP IR-3": ["SP", "Incident Response Testing", "The incident response capability is tested to determine its effectiveness."],
+  "SP IR-8": ["SP", "Incident Response Plan", "An incident response plan is developed, approved, distributed and kept up to date."],
+  "SP MP-6": ["SP", "Media Sanitization", "Media is sanitized before disposal, release or re-use, using techniques matched to the data's sensitivity."],
+  "SP PE-3": ["SP", "Physical Access Control", "Physical access authorizations are enforced at entry and exit points of the facility."],
+  "SP RA-5": ["SP", "Vulnerability Monitoring and Scanning", "Systems are scanned for vulnerabilities on a defined schedule and findings are analysed and remediated."],
+  "SP SA-9": ["SP", "External System Services", "Providers of external system services must comply with the organization's security requirements, and compliance is monitored."],
+  "SP SA-22": ["SP", "Unsupported System Components", "System components are replaced when the vendor no longer supports them, or the exception is justified and documented."],
+  "SP SC-5": ["SP", "Denial-of-Service Protection", "The system protects against or limits the effects of denial-of-service attacks."],
+  "SP SC-7": ["SP", "Boundary Protection", "Communications at external and key internal boundaries are monitored and controlled; public components sit in separate subnetworks."],
+  "SP SC-8": ["SP", "Transmission Confidentiality and Integrity", "The confidentiality and integrity of transmitted information are protected."],
+  "SP SC-12": ["SP", "Cryptographic Key Establishment and Management", "Cryptographic keys are established and managed according to defined requirements for generation, distribution, storage, access and destruction."],
+  "SP SC-13": ["SP", "Cryptographic Protection", "Approved types of cryptography are used for each defined cryptographic use."],
+  "SP SC-28": ["SP", "Protection of Information at Rest", "The confidentiality and integrity of information at rest are protected."],
+  "SP SI-2": ["SP", "Flaw Remediation", "System flaws are identified, reported and corrected; security updates are installed within defined time periods."],
+  "SP SI-3": ["SP", "Malicious Code Protection", "Malicious code protection is implemented at entry and exit points and kept updated."],
+  "SP SI-4": ["SP", "System Monitoring", "The system is monitored to detect attacks, indicators of attack and unauthorized connections."],
+  "SP SR-6": ["SP", "Supplier Assessments and Reviews", "The supply chain risks of suppliers or contractors are assessed and reviewed on a defined frequency."]
+};
+
+// ---------- Domains ----------
+const DOMAINS = [
+  { k: "IAM", n: "Access Control & Identity Management" },
+  { k: "NET", n: "Network & Infrastructure Security" },
+  { k: "DAT", n: "Data Protection & Encryption" },
+  { k: "VUL", n: "Asset & Vulnerability Management" },
+  { k: "IRC", n: "Incident Response, Monitoring & Business Continuity" },
+  { k: "VEN", n: "Vendor & Supply Chain Risk" }
+];
+
+// Urgency: 0 = Immediate (0–72 hrs), 1 = 1–2 Weeks, 2 = 1–3 Months, 3 = 3–6 Months
+const URG = ["Immediate (0–72 hrs)", "High (1–2 Weeks)", "Medium (1–3 Months)", "Planned (3–6 Months)"];
+
+// ---------- Checklist items ----------
+const ITEMS = [
+// ===== Access Control & Identity Management =====
+{ id:"IAM-01", d:"IAM", t:"Every person has their own login. No shared accounts.",
+  q:"Does every employee, contractor and admin who touches core banking or card systems log in with their own unique ID? Are there any shared or generic accounts (e.g. \"teller1\", \"admin\")?",
+  a:["Pull the user list from core banking, the card management system and Active Directory and look for generic or shared accounts.",
+     "For each shared account found: assign it to a named person or disable it.",
+     "Confirm a new joiner cannot get access until HR has created their record and a unique ID exists.",
+     "Enhancement: link every account to an HR employee ID so leavers are caught automatically."],
+  r:"High", u:1, o:"IAM Team / IT Operations",
+  j:"If five tellers share one login and a fraudulent transfer happens, the bank cannot prove who did it. Unique IDs are the base of every audit trail and of non-repudiation.",
+  refs:["PCI 8.2.1","ISO A.5.16","SP IA-2"], lec:"Lecture 2 – Access control & accountability" },
+
+{ id:"IAM-02", d:"IAM", t:"MFA is required for all access into card and core banking systems.",
+  q:"Is multi-factor authentication enforced for every login into the cardholder data environment and core banking, including internal staff on the office network, not only remote users?",
+  a:["Test a login from a branch PC and from VPN; confirm a second factor is requested in both cases.",
+     "List any systems or users excluded from MFA and get a written business reason for each.",
+     "Check the MFA factors are truly independent (e.g. password + authenticator app, not password + security question).",
+     "Enhancement: move admins to phishing-resistant MFA (FIDO2 hardware keys)."],
+  r:"High", u:0, o:"IAM Team",
+  j:"Stolen passwords are the most common way into a bank network. Since PCI DSS v4.0, MFA is required for all CDE access, so a gap here is both a breach risk and a compliance failure.",
+  refs:["PCI 8.4.2","PCI 8.4.3","ISO A.8.5","CSF PR.AA-03"], lec:"Lecture 2 – Authentication" },
+
+{ id:"IAM-03", d:"IAM", t:"Access is based on job role, and no one can approve their own payment.",
+  q:"Is access to banking systems assigned by role with only the minimum rights needed? For payments and transfers, is maker-checker (one person creates, a different person approves) enforced by the system?",
+  a:["Get the role matrix (e.g. Teller, Branch Manager, Treasury, IT Admin) and compare it with real permissions for a sample of 10 users.",
+     "Try to create and approve the same payment with one user in the test environment; it must be blocked.",
+     "Remove any rights that are not justified by the role.",
+     "Confirm IT admins cannot also approve business transactions."],
+  r:"High", u:1, o:"IAM Team / Operations",
+  j:"Least privilege limits what an attacker or a dishonest insider can do with one account. Maker-checker is the main control against internal payment fraud.",
+  refs:["PCI 7.2.2","ISO A.5.15","ISO A.5.3","SP AC-6","SP AC-5","CSF PR.AA-05"], lec:"Lecture 2 – Access control models (DAC / MAC / RBAC)" },
+
+{ id:"IAM-04", d:"IAM", t:"Access rights are reviewed every 6 months; leavers and inactive accounts are removed.",
+  q:"How often do managers review who has access to what? What happens to accounts of employees who leave or have not logged in for 90 days?",
+  a:["Ask for evidence of the last two access reviews (sign-off by system owners).",
+     "Compare the HR leavers list from the last 6 months against active accounts.",
+     "Run a report of accounts with no login in 90+ days and disable them.",
+     "Set an automated disable when HR marks an employee as terminated."],
+  r:"Medium", u:2, o:"IAM Team / HR",
+  j:"People change roles and keep old rights (privilege creep). Accounts of ex-employees are a classic path for revenge attacks and are easy for attackers to hide in.",
+  refs:["PCI 7.2.4","PCI 8.2.6","ISO A.5.18","SP AC-2"], lec:"Lecture 2 – Access control" },
+
+{ id:"IAM-05", d:"IAM", t:"Admin accounts are separate, few, protected and logged.",
+  q:"Do IT administrators use a separate admin account (not their daily email account) for privileged tasks? How many domain/database admins are there, and are their sessions recorded?",
+  a:["Count members of Domain Admins, DBA and core-banking super-user groups; justify each one.",
+     "Confirm admins use a separate privileged account and MFA for every admin login.",
+     "Check whether a privileged access management (PAM) tool vaults admin passwords and records sessions.",
+     "Confirm privileged actions are logged and sent to the SIEM."],
+  r:"High", u:1, o:"IT Infrastructure / Security Team",
+  j:"An admin account can read the whole customer database, switch off logging or deploy ransomware. Attackers go straight for these accounts, so they need the strongest protection.",
+  refs:["ISO A.8.2","PCI 8.4.1","SP AC-6(5)","SP IA-2(1)"], lec:"Lecture 2 – Access control; Lecture 9 – Insider threats" },
+
+{ id:"IAM-06", d:"IAM", t:"Passwords are strong and accounts lock after repeated failures.",
+  q:"What is the password policy for staff and system accounts (minimum length, complexity)? Does the account lock after several wrong attempts?",
+  a:["Check the domain password policy and core banking settings: minimum 12 characters with letters and numbers.",
+     "Confirm lockout after no more than 10 failed attempts, for at least 30 minutes.",
+     "Check that vendor default passwords are changed on all systems.",
+     "Screen new passwords against known breached-password lists."],
+  r:"Medium", u:1, o:"IAM Team",
+  j:"Short passwords fall quickly to brute-force and password-spraying attacks. Lockout stops automated guessing.",
+  refs:["PCI 8.3.6","PCI 8.3.4","ISO A.5.17","SP IA-5"], lec:"Lecture 3 – Brute-force attacks" },
+
+{ id:"IAM-07", d:"IAM", t:"Server rooms, data center and vaults have controlled, logged physical access.",
+  q:"Who can physically enter the data center and branch server rooms? Is entry controlled by badge or biometrics and logged? Are visitors escorted?",
+  a:["Walk the data center entrance: check badge readers, CCTV and the visitor log.",
+     "Compare the badge access list for the data center against current IT staff.",
+     "Confirm visitors (including vendor engineers) are signed in, badged and escorted.",
+     "Check branch network cabinets are locked."],
+  r:"Medium", u:2, o:"Facilities / Physical Security",
+  j:"Someone with physical access can plug in a device, steal a disk or bypass network controls completely. Logical security means little if anyone can walk into the server room.",
+  refs:["ISO A.7.2","SP PE-3","CSF PR.AA-06"], lec:"Lecture 2 & 3 – Physical security" },
+
+{ id:"IAM-08", d:"IAM", t:"Staff are trained to spot phishing, and phishing emails are filtered.",
+  q:"Do all employees get security awareness training when they join and at least yearly? Do you run phishing simulations, and is there email filtering against phishing?",
+  a:["Get training completion rates per department for the last 12 months.",
+     "Ask for results of the last phishing simulation (click rate, report rate).",
+     "Confirm email gateway controls: SPF/DKIM/DMARC, link scanning, attachment sandboxing.",
+     "Add a \"Report phishing\" button that sends emails straight to the security team."],
+  r:"Medium", u:2, o:"Security Team / HR",
+  j:"Phishing is the most common first step in bank breaches, including fake CEO payment requests. Trained staff are the last line of defense when filters miss an email.",
+  refs:["PCI 12.6.1","PCI 5.4.1","ISO A.6.3","SP AT-2","CSF PR.AT-01"], lec:"Lecture 1 – Threats & attack vectors" },
+
+// ===== Network & Infrastructure Security =====
+{ id:"NET-01", d:"NET", t:"Card and core banking systems sit in their own isolated network segment.",
+  q:"Is the cardholder data environment and core banking network separated from the corporate, branch and guest Wi-Fi networks? Has the segmentation been tested?",
+  a:["Review the network diagram and confirm the CDE is in its own VLAN/zone behind a firewall.",
+     "From a normal employee PC and from guest Wi-Fi, try to reach CDE IP addresses; it must fail.",
+     "Ask for the last segmentation penetration test report.",
+     "Confirm only required ports are open into the CDE (default deny)."],
+  r:"High", u:1, o:"Network Team",
+  j:"Without segmentation, one infected laptop in marketing can reach the card database. Segmentation contains attacks and also reduces PCI scope.",
+  refs:["PCI 1.3.1","PCI 11.4.5","ISO A.8.22","SP SC-7"], lec:"Lecture 8 – Network security" },
+
+{ id:"NET-02", d:"NET", t:"Firewall rules are documented, justified and reviewed.",
+  q:"Is there a documented standard for firewall and router configuration? Does every rule have an owner and business reason, and when were the rules last reviewed?",
+  a:["Export the firewall rule base; look for \"any-any\" rules and rules with no comment or owner.",
+     "Remove or tighten rules that are unused (zero hits in 6 months).",
+     "Confirm every rule change goes through change management with approval.",
+     "Schedule a rule review at least every 6 months."],
+  r:"Medium", u:2, o:"Network Team",
+  j:"Firewalls build up old, overly-wide rules over time. One forgotten \"allow any\" rule can undo the whole perimeter.",
+  refs:["PCI 1.2.1","ISO A.8.20","CSF PR.IR-01"], lec:"Lecture 8 – Network security" },
+
+{ id:"NET-03", d:"NET", t:"Online and mobile banking are protected against DDoS.",
+  q:"What protection is in place if internet banking or the mobile app is hit by a DDoS attack? Is there an upstream scrubbing service, and has it been tested?",
+  a:["Confirm a DDoS mitigation service (ISP or cloud scrubbing) covers internet-facing banking services.",
+     "Check edge devices have SYN-flood protection (e.g. SYN cookies) and rate limiting enabled.",
+     "Confirm routers block directed broadcasts (Smurf protection) and spoofed source addresses.",
+     "Add a DDoS scenario to the incident response playbook and run a test."],
+  r:"High", u:1, o:"Network Team / Digital Banking",
+  j:"Banks are a top DDoS target. If customers cannot log in or pay, the bank loses revenue and trust, and DDoS is sometimes used as a distraction during a real intrusion.",
+  refs:["SP SC-5","CSF PR.IR-04","ISO A.8.20"], lec:"Lecture 8 – SYN flooding, Smurf attack, DDoS" },
+
+{ id:"NET-04", d:"NET", t:"An IDS/IPS watches for intrusions, including ARP spoofing on the internal network.",
+  q:"Is there an intrusion detection or prevention system at the CDE boundary and at key internal points? Are internal attacks like ARP poisoning detected or blocked on the switches?",
+  a:["Confirm IDS/IPS sensors cover the CDE perimeter and core banking segment, with up-to-date signatures.",
+     "Check that alerts go to the SOC and are actually responded to (sample 5 alerts).",
+     "Confirm Dynamic ARP Inspection and DHCP snooping are enabled on access switches.",
+     "Enhancement: add network detection and response (NDR) for unusual internal traffic."],
+  r:"High", u:1, o:"Security Operations / Network Team",
+  j:"Firewalls only control what traffic is allowed; IDS/IPS spots attacks hidden inside allowed traffic. ARP poisoning lets an insider become a man-in-the-middle on a branch network.",
+  refs:["PCI 11.5.1","SP SI-4","ISO A.8.16","CSF DE.CM-01"], lec:"Lecture 8 – ARP poisoning, TCP spoofing" },
+
+{ id:"NET-05", d:"NET", t:"A web application firewall protects internet banking and public web apps.",
+  q:"Are internet banking, the mobile app API and other public web applications protected by a web application firewall (WAF) that blocks attacks automatically?",
+  a:["Confirm a WAF is in blocking mode (not only monitoring) for every public-facing app.",
+     "Check the WAF rules cover common attacks (SQL injection, XSS) and are updated.",
+     "Review WAF logs for the last month to confirm attacks are being blocked.",
+     "Confirm no public app can be reached by going around the WAF directly to the server IP."],
+  r:"High", u:1, o:"Digital Banking / Security Team",
+  j:"Internet banking is directly exposed to attackers worldwide. One SQL injection could expose every customer's account data.",
+  refs:["PCI 6.4.2","ISO A.8.26","CSF PR.IR-01"], lec:"Lecture 8 – Network attacks" },
+
+{ id:"NET-06", d:"NET", t:"Remote and admin access is encrypted, uses MFA and is restricted.",
+  q:"How do staff and IT admins connect remotely? Is all remote and administrative access encrypted (VPN, SSH) and are old protocols like Telnet disabled?",
+  a:["Scan network devices and servers for Telnet, FTP and HTTP admin interfaces; disable them.",
+     "Confirm VPN requires MFA and uses current encryption.",
+     "Confirm admin access goes through a jump server, not directly from laptops.",
+     "Review the list of users allowed remote access and remove those without a need."],
+  r:"Medium", u:2, o:"IT Infrastructure",
+  j:"Telnet and plain HTTP send admin passwords in clear text, which anyone sniffing the network can read. Remote access is a favourite entry point for ransomware groups.",
+  refs:["PCI 2.2.7","PCI 8.4.3","SP AC-17","ISO A.6.7"], lec:"Lecture 6 & 7 – Secure channels (TLS / SSH)" },
+
+// ===== Data Protection & Encryption =====
+{ id:"DAT-01", d:"DAT", t:"Data is classified and the bank only keeps what it needs.",
+  q:"Is there a data classification scheme (e.g. Public / Internal / Confidential / Restricted)? Is there a retention policy that says how long customer and card data is kept, and is it enforced?",
+  a:["Get the classification policy and check that customer PII and card data are labelled \"Restricted\" or equivalent.",
+     "Find out where card data is stored (databases, file shares, emails) using a data discovery scan.",
+     "Delete card data that is past its retention period.",
+     "Confirm full magnetic-stripe data, CVV2 and PIN blocks are never stored after authorization."],
+  r:"Medium", u:2, o:"Data Governance / Compliance",
+  j:"You cannot protect data you don't know you have. Data the bank no longer needs is pure risk: if it isn't stored, it can't be stolen.",
+  refs:["ISO A.5.12","PCI 3.2.1","PCI 3.3.1"], lec:"Lecture 1 – Data lifecycle" },
+
+{ id:"DAT-02", d:"DAT", t:"Stored card numbers and customer data are encrypted or tokenized.",
+  q:"How are card numbers (PANs) and sensitive customer data protected when stored in databases, backups and files? What algorithm and mode are used?",
+  a:["Query a sample of tables holding PANs: values must be encrypted, tokenized or truncated, never plain text.",
+     "Confirm the algorithm is strong (e.g. AES-256 in GCM or CBC mode, not ECB or DES).",
+     "Check that whole-disk encryption is not the only protection for PANs on servers.",
+     "Enhancement: replace PANs with tokens in non-payment systems (CRM, call center)."],
+  r:"High", u:0, o:"Database Team / Security Architecture",
+  j:"If attackers copy the database, encryption or tokenization makes the data useless to them. Weak choices like ECB mode leak patterns in the data.",
+  refs:["PCI 3.5.1","ISO A.8.24","SP SC-28","CSF PR.DS-01"], lec:"Lecture 2 – Tokenization; Lecture 3 & 4 – Block ciphers and modes (ECB vs CBC)" },
+
+{ id:"DAT-03", d:"DAT", t:"Card numbers are masked on screens and real customer data is not used in testing.",
+  q:"When call center or branch staff look up a customer, do they see the full card number? Do developers and testers use real customer data in test environments?",
+  a:["Log in as a call-center agent and check that PANs show masked (e.g. first six / last four only).",
+     "List roles that can see the full PAN and confirm each has a business need.",
+     "Check test and UAT databases for real customer data.",
+     "Use masking (substitution, shuffling, nulling out) before copying production data to test."],
+  r:"Medium", u:2, o:"Application Owners / Development",
+  j:"Most staff don't need full card numbers to do their job. Test environments usually have weaker security, so real data there is an easy target.",
+  refs:["PCI 3.4.1","ISO A.8.11","ISO A.8.33"], lec:"Lecture 2 – Data masking techniques" },
+
+{ id:"DAT-04", d:"DAT", t:"Encryption keys are generated and stored in an HSM and rotated on schedule.",
+  q:"Where are the encryption keys for card data and PINs kept? Who can access them, and how often are they rotated?",
+  a:["Confirm keys are generated and stored in a hardware security module (HSM), not in config files or code.",
+     "Get the key inventory with a defined cryptoperiod for each key, and evidence of the last rotation.",
+     "Check that key custodians are named and that no single person holds a full key (split knowledge / dual control).",
+     "Confirm there is a process to revoke and replace a key if it is suspected to be compromised."],
+  r:"High", u:1, o:"Security Architecture / Card Operations",
+  j:"Encryption is only as strong as key protection. If the key sits next to the data, the attacker gets both and encryption adds nothing.",
+  refs:["PCI 3.6.1","PCI 3.7.1","PCI 3.7.4","SP SC-12","ISO A.8.24"], lec:"Lecture 4 & 7 – Key management with HSMs (generation, rotation, revocation, storage)" },
+
+{ id:"DAT-05", d:"DAT", t:"All data in transit uses current TLS and strong ciphers; weak protocols are off.",
+  q:"Which TLS versions and cipher suites are enabled on internet banking, APIs and internal links to the card processor? When were they last reviewed?",
+  a:["Scan public endpoints: only TLS 1.2 and 1.3 allowed; SSL, TLS 1.0/1.1 disabled.",
+     "Confirm weak algorithms are removed (RC4, 3DES, MD5, SHA-1 signatures).",
+     "Check certificates come from a trusted CA, are not expired and are tracked for renewal.",
+     "Confirm internal links carrying card data (e.g. to the card switch) are also encrypted, ideally with mutual TLS."],
+  r:"High", u:1, o:"Network Team / Security Architecture",
+  j:"Card and login data cross networks the bank does not control. Old protocols and ciphers have known attacks that allow eavesdropping or tampering.",
+  refs:["PCI 4.2.1","PCI 12.3.3","SP SC-8","SP SC-13","CSF PR.DS-02"], lec:"Lecture 5–7 – TLS, certificates, hashes (MD5/SHA-1 weaknesses), RC4" },
+
+{ id:"DAT-06", d:"DAT", t:"Old disks, media and paper with customer data are destroyed securely.",
+  q:"What happens to hard drives, backup tapes, old ATMs and paper files when they are no longer needed? Is destruction documented?",
+  a:["Get the media disposal procedure and the last 3 destruction certificates.",
+     "Confirm the method matches the media: overwrite/crypto-erase for reuse, degauss or shred for disposal.",
+     "Check paper with card data is cross-cut shredded.",
+     "Confirm leased printers/copiers have their disks wiped before return."],
+  r:"Medium", u:2, o:"IT Operations / Facilities",
+  j:"Simply deleting files does not remove the data. Drives sold or thrown away are a well-known source of data leaks.",
+  refs:["PCI 9.4.7","PCI 9.4.6","ISO A.7.14","ISO A.8.10","SP MP-6"], lec:"Lecture 2 – Secure disposal (overwrite, degauss, destroy, crypto erase)" },
+
+{ id:"DAT-07", d:"DAT", t:"Data in use is protected against insiders and data leaks.",
+  q:"What stops an employee from exporting or emailing large amounts of customer data? Is sensitive processing (e.g. PIN handling) done in protected hardware?",
+  a:["Check whether data loss prevention (DLP) rules flag customer data sent by email, web upload or USB.",
+     "Confirm USB storage is blocked on branch and back-office PCs.",
+     "Confirm privileged users' actions on customer data are logged and reviewed.",
+     "Confirm PIN processing happens only inside the HSM or another trusted execution environment."],
+  r:"Medium", u:2, o:"Security Team",
+  j:"Data must be decrypted to be used, which is when insiders and malware can grab it. Insider leaks of customer lists are a common bank incident.",
+  refs:["ISO A.8.12","CSF PR.DS-10","SP AC-6(9)"], lec:"Lecture 9 – Data-in-use, insider threats, TEEs" },
+
+// ===== Asset & Vulnerability Management =====
+{ id:"VUL-01", d:"VUL", t:"There is a complete, current inventory of hardware, software and in-scope systems.",
+  q:"Do you have a complete inventory of servers, PCs, ATMs, network devices and software, with an owner for each? Which systems are in PCI scope?",
+  a:["Compare the asset inventory with a network discovery scan; list devices found on the network but missing from the inventory.",
+     "Confirm each asset has an owner and a criticality rating.",
+     "Mark which components are in PCI DSS scope and describe each one's function.",
+     "Set a quarterly reconciliation between the inventory and scans."],
+  r:"Medium", u:2, o:"IT Asset Management",
+  j:"You cannot patch, monitor or protect what you do not know exists. Unknown \"shadow IT\" devices are often the weak point attackers find first.",
+  refs:["PCI 12.5.1","ISO A.5.9","SP CM-8","CSF ID.AM-01","CSF ID.AM-02"], lec:"Lecture 1 – Assets and the CIA triad" },
+
+{ id:"VUL-02", d:"VUL", t:"Internal and external vulnerability scans run at least quarterly.",
+  q:"How often are internal and external vulnerability scans run? Who reviews the results, and how are critical findings tracked to closure?",
+  a:["Get the last 4 quarters of internal scans and external ASV scan reports.",
+     "Check that high and critical findings were fixed and rescanned clean.",
+     "Confirm scans cover all IP ranges in the inventory, including branches and ATMs.",
+     "Rank new vulnerabilities by risk using vendor and threat-intelligence sources."],
+  r:"High", u:1, o:"Vulnerability Management / Security Team",
+  j:"Attackers scan banks constantly for known weaknesses. Regular scanning finds them first so they can be fixed before they are exploited.",
+  refs:["PCI 11.3.1","PCI 11.3.2","PCI 6.3.1","SP RA-5","CSF ID.RA-01"], lec:"Lecture 1 – Vulnerabilities and threats" },
+
+{ id:"VUL-03", d:"VUL", t:"Critical security patches are installed within one month.",
+  q:"What is your patching timeline for critical vulnerabilities? Can you show patch levels for core banking servers, workstations and ATMs?",
+  a:["Pull the patch compliance report; list systems missing critical patches older than 30 days.",
+     "Confirm the documented SLA: critical within 30 days, emergency for actively exploited bugs.",
+     "Check that patches are tested before production and that change approval is recorded.",
+     "For systems that cannot be patched, document compensating controls (isolation, extra monitoring)."],
+  r:"High", u:0, o:"IT Operations",
+  j:"Most successful attacks use vulnerabilities that already have a patch. Slow patching leaves known doors open.",
+  refs:["PCI 6.3.3","SP SI-2","ISO A.8.8"], lec:"Lecture 1 – Vulnerabilities" },
+
+{ id:"VUL-04", d:"VUL", t:"Internal and external penetration tests are done every year.",
+  q:"When was the last penetration test on internal and external systems? Was it done by an independent tester, and were the findings fixed?",
+  a:["Get the latest internal and external penetration test reports (must be within 12 months).",
+     "Confirm the tester is independent of the team that runs the systems.",
+     "Check that every high finding has a fix date and was retested.",
+     "Require a new test after major changes (e.g. new mobile app release)."],
+  r:"Medium", u:2, o:"Security Team",
+  j:"Scanners find known issues; pen testers chain weaknesses together the way a real attacker would, showing the true impact.",
+  refs:["PCI 11.4.2","PCI 11.4.3","SP CA-8"], lec:"Lecture 8 – Network attacks" },
+
+{ id:"VUL-05", d:"VUL", t:"Servers and devices follow a hardened configuration baseline.",
+  q:"Do you have hardening standards (secure baseline builds) for servers, databases, network devices and ATMs? How do you detect drift from the baseline?",
+  a:["Get the hardening standards and confirm they follow a recognized benchmark (e.g. CIS Benchmarks).",
+     "Check a sample of 5 servers against the baseline: default accounts removed, unused services off.",
+     "Confirm a configuration monitoring tool alerts on unauthorized changes.",
+     "Review and update baselines at least yearly."],
+  r:"Medium", u:2, o:"IT Infrastructure",
+  j:"Default settings are designed for easy setup, not security. Unneeded services and default accounts widen the attack surface.",
+  refs:["PCI 2.2.1","ISO A.8.9","SP CM-2","CSF PR.PS-01"], lec:"Lecture 2 – Securing data at rest" },
+
+{ id:"VUL-06", d:"VUL", t:"Anti-malware / EDR runs on all servers, PCs and ATMs and is up to date.",
+  q:"Is anti-malware or EDR installed on every workstation, server and ATM? Are signatures updated automatically, and who responds to alerts?",
+  a:["Compare the EDR console device count with the asset inventory; find unprotected devices.",
+     "Confirm automatic updates are on and no device is more than a few days out of date.",
+     "Confirm users cannot disable the agent.",
+     "For ATMs, confirm application whitelisting is used if a full EDR agent is not supported."],
+  r:"High", u:1, o:"Security Operations",
+  j:"Ransomware and banking trojans are the main malware threats to banks. One unprotected server can be the starting point of a full ransomware attack.",
+  refs:["PCI 5.2.1","PCI 5.3.1","ISO A.8.7","SP SI-3"], lec:"Lecture 2 – EDR / XDR; Lecture 9 – Malware" },
+
+{ id:"VUL-07", d:"VUL", t:"No unsupported (end-of-life) software in critical systems.",
+  q:"Are any systems running software that the vendor no longer supports, for example old Windows versions on ATMs or legacy core banking servers?",
+  a:["Use the inventory to list all operating systems and software that are past vendor end-of-support.",
+     "Create a replacement plan with dates and budget for each one.",
+     "Until replaced: isolate them on the network and add extra monitoring.",
+     "Get formal risk acceptance from management for anything that cannot be replaced yet."],
+  r:"High", u:2, o:"IT Asset Management / IT Leadership",
+  j:"Unsupported software gets no security patches, so every new vulnerability stays open forever. ATMs on old Windows are a known target for jackpotting malware.",
+  refs:["SP SA-22","CSF PR.PS-02","CSF ID.AM-08"], lec:"Lecture 1 – Vulnerabilities" },
+
+// ===== Incident Response, Monitoring & Business Continuity =====
+{ id:"IRC-01", d:"IRC", t:"Security logs are on, time-synced and kept for 12 months.",
+  q:"Are audit logs enabled on core banking, card systems, servers and network devices? Are clocks synchronized, and how long are logs kept?",
+  a:["Check a sample of systems for logging of logins, admin actions and access to card data.",
+     "Confirm all systems sync time with an internal NTP source.",
+     "Confirm logs are kept 12 months, with the last 3 months searchable right away.",
+     "Confirm logs are protected from editing or deletion (sent to a central server/SIEM)."],
+  r:"Medium", u:1, o:"Security Operations",
+  j:"Without logs, the bank cannot investigate a breach or prove what happened to regulators. Unsynced clocks make it impossible to rebuild the timeline of an attack.",
+  refs:["PCI 10.2.1","PCI 10.5.1","PCI 10.6.1","ISO A.8.15","ISO A.8.17","SP AU-2","SP AU-11"], lec:"Lecture 2 – Monitoring and auditing" },
+
+{ id:"IRC-02", d:"IRC", t:"Logs are monitored every day by a SOC using a SIEM.",
+  q:"Who reviews security logs, and how often? Do you have a SIEM and a 24/7 security operations center (in-house or outsourced)?",
+  a:["Confirm a SIEM collects logs from all critical systems.",
+     "Check that security events are reviewed at least daily, with evidence (tickets, reports).",
+     "Review the alert use-cases: e.g. many failed logins, admin login at 3 a.m., large data exports.",
+     "Sample 5 recent alerts and check the time to respond."],
+  r:"High", u:1, o:"Security Operations Center",
+  j:"Logs nobody reads don't stop attacks. Attackers often sit in networks for weeks; daily monitoring is what catches them early.",
+  refs:["PCI 10.4.1","SP AU-6","ISO A.8.16","CSF DE.CM-09"], lec:"Lecture 2 – SIEM, EDR / NDR / XDR" },
+
+{ id:"IRC-03", d:"IRC", t:"There is a written incident response plan with clear roles.",
+  q:"Do you have a documented incident response plan? Does it define who leads, how incidents are classified, and when the central bank, card brands and customers must be notified?",
+  a:["Get the IR plan and check it covers: roles, severity levels, containment, evidence handling, communication.",
+     "Confirm regulatory and card-brand notification steps and contacts are included.",
+     "Check there are playbooks for the main scenarios: ransomware, card data breach, DDoS, insider fraud.",
+     "Confirm the plan includes alerts coming from the SIEM, IDS and EDR."],
+  r:"High", u:1, o:"CISO / Security Team",
+  j:"In the first hours of a breach, confusion causes the most damage. A clear plan reduces downtime, data loss and regulatory penalties.",
+  refs:["PCI 12.10.1","ISO A.5.24","ISO A.5.26","SP IR-8","CSF RS.MA-01"], lec:"Lecture 1 – Security goals (availability)" },
+
+{ id:"IRC-04", d:"IRC", t:"The incident response plan is tested yearly and the team is trained.",
+  q:"When did you last test the incident response plan (e.g. a tabletop exercise)? Were lessons learned recorded and the plan updated?",
+  a:["Ask for the date, scenario and report of the last test (must be within 12 months).",
+     "Confirm IR team members received training in the last year.",
+     "Check that action items from the last test or real incident were completed.",
+     "Run a tabletop exercise with management on a ransomware scenario."],
+  r:"Medium", u:2, o:"CISO / Security Team",
+  j:"A plan that has never been tested usually fails in a real incident: wrong phone numbers, unclear roles, missing access.",
+  refs:["PCI 12.10.2","PCI 12.10.4","SP IR-3"], lec:"Lecture 1 – Availability" },
+
+{ id:"IRC-05", d:"IRC", t:"Backups are encrypted, kept offline, and restores are tested.",
+  q:"How are core banking and customer data backed up? Is at least one copy offline or immutable so ransomware can't reach it? When did you last test a full restore?",
+  a:["Confirm backups follow the 3-2-1 rule with at least one offline or immutable copy.",
+     "Confirm backups are encrypted and the keys are stored separately.",
+     "Ask for the last restore test report for core banking, including time taken.",
+     "Restrict who can delete backups and require MFA for backup admin consoles."],
+  r:"High", u:1, o:"IT Operations",
+  j:"Ransomware groups target backups first. If backups are encrypted by attackers too, the bank's only choices are to pay or to lose data.",
+  refs:["ISO A.8.13","SP CP-9","CSF PR.DS-11"], lec:"Lecture 2 – Data at rest (archived & snapshot data)" },
+
+{ id:"IRC-06", d:"IRC", t:"Core banking can be recovered within agreed RTO/RPO, and DR is tested.",
+  q:"What are the recovery time (RTO) and recovery point (RPO) targets for core banking, cards and online banking? Is there a disaster recovery site, and when was failover last tested?",
+  a:["Get the business impact analysis with RTO/RPO for each critical service.",
+     "Ask for the last DR failover test results and compare actual recovery time to the RTO.",
+     "Confirm security controls (firewalls, logging, MFA) also work at the DR site.",
+     "Fix gaps found in the test and schedule the next test."],
+  r:"High", u:2, o:"IT Operations / Business Continuity",
+  j:"Customers expect banking 24/7. Long outages cause financial loss, regulatory action and reputational damage.",
+  refs:["ISO A.5.30","ISO A.5.29","SP CP-10","SP CP-4","CSF RC.RP-01"], lec:"Lecture 1 – Availability" },
+
+// ===== Vendor & Supply Chain Risk =====
+{ id:"VEN-01", d:"VEN", t:"There is a list of all vendors that handle bank data or systems.",
+  q:"Do you have a complete list of third parties that store, process or can access customer or card data (card processor, core banking vendor, cloud providers, IT support)?",
+  a:["Get the vendor register and confirm it includes what data or systems each vendor can access.",
+     "Compare it with accounts payable and firewall rules to find vendors missing from the list.",
+     "Rate each vendor by risk (critical / high / medium / low).",
+     "Assign a bank-side owner to every critical vendor."],
+  r:"Medium", u:2, o:"Procurement / Third-Party Risk",
+  j:"Many major breaches started at a supplier. The bank cannot manage vendor risk without knowing who the vendors are.",
+  refs:["PCI 12.8.1","ISO A.5.19","CSF GV.SC-07"], lec:"Lecture 1 – Threat sources" },
+
+{ id:"VEN-02", d:"VEN", t:"New vendors are checked for security before signing.",
+  q:"Before you sign with a new IT or payment vendor, do you assess their security (questionnaire, certifications like ISO 27001, PCI AOC, SOC 2)?",
+  a:["Get the vendor onboarding procedure and check it includes a security assessment step.",
+     "Sample 3 recent vendors and check the assessment was done before the contract.",
+     "Require evidence: ISO 27001 certificate, PCI DSS Attestation of Compliance or SOC 2 report.",
+     "Block onboarding of critical vendors until the security team signs off."],
+  r:"Medium", u:2, o:"Procurement / Security Team",
+  j:"After signing, the bank has much less leverage. Due diligence catches weak vendors before they connect to bank systems.",
+  refs:["PCI 12.8.3","CSF GV.SC-06","SP SR-6"], lec:"Lecture 1 – Risk" },
+
+{ id:"VEN-03", d:"VEN", t:"Contracts include security requirements and a clear responsibility split.",
+  q:"Do vendor contracts state the vendor's security obligations, breach notification time, right to audit, and which PCI requirements the vendor is responsible for?",
+  a:["Review contracts for the top 5 critical vendors for security clauses.",
+     "Confirm each includes breach notification timelines and right to audit.",
+     "Build a responsibility matrix: which controls the vendor manages, which the bank manages, which are shared.",
+     "Add missing clauses at the next renewal."],
+  r:"High", u:2, o:"Legal / Procurement",
+  j:"If security duties are not in the contract, the bank has no way to enforce them and no clarity when something goes wrong.",
+  refs:["PCI 12.8.2","PCI 12.8.5","ISO A.5.20","CSF GV.SC-05"], lec:"Lecture 1 – Risk" },
+
+{ id:"VEN-04", d:"VEN", t:"Vendor security is monitored every year, not only at onboarding.",
+  q:"How do you check that critical vendors stay secure and compliant after onboarding? Do you collect their PCI AOC or audit reports every year?",
+  a:["Confirm there is a yearly review of each critical vendor's compliance status.",
+     "Check that current (non-expired) AOCs / certificates are on file.",
+     "Track vendor-reported incidents and SLA breaches.",
+     "Escalate vendors with lapsed compliance to the risk committee."],
+  r:"Medium", u:3, o:"Third-Party Risk",
+  j:"A vendor that was secure two years ago may not be today. Ongoing monitoring catches changes in their security.",
+  refs:["PCI 12.8.4","ISO A.5.22","SP SA-9"], lec:"Lecture 1 – Risk" },
+
+{ id:"VEN-05", d:"VEN", t:"Vendor remote access is only on when needed, with MFA and monitoring.",
+  q:"How do vendors connect for remote support? Are their accounts always on, or enabled only when needed? Are their sessions monitored?",
+  a:["List all vendor remote-access accounts and check if any are permanently enabled.",
+     "Enable vendor accounts only for an approved support window, then disable.",
+     "Require MFA and route vendor access through a monitored jump server or PAM tool with session recording.",
+     "Confirm vendors use named accounts, not one shared vendor login."],
+  r:"High", u:1, o:"IT Infrastructure / Security Team",
+  j:"Always-on vendor accounts are a well-known entry point for attackers, who steal the vendor's credentials and log straight into the bank.",
+  refs:["PCI 8.2.7","SP AC-17","ISO A.5.19"], lec:"Lecture 2 – Access control" },
+
+{ id:"VEN-06", d:"VEN", t:"Critical vendors are part of the bank's incident response.",
+  q:"If your card processor or core banking vendor has a breach, how quickly will they tell you? Are critical vendors included in your incident response plan and exercises?",
+  a:["Confirm contracts set a maximum notification time for vendor incidents.",
+     "Add vendor contacts and escalation paths to the incident response plan.",
+     "Invite at least one critical vendor to the next tabletop exercise.",
+     "Assess ICT supply-chain risk for software the bank depends on (updates, libraries)."],
+  r:"Medium", u:2, o:"CISO / Third-Party Risk",
+  j:"Bank and vendor systems are connected, so an incident at the vendor is effectively an incident at the bank. Delays in coordination make the damage bigger.",
+  refs:["CSF GV.SC-08","ISO A.5.21"], lec:"Lecture 1 – Threats" }
+];
+
+// ---------- Arabic translations ----------
+const AR = {
+ ui: {
+  title:"قائمة تدقيق الأمن السيبراني",
+  sub:"العميل: بنك دلتا ميريديان (بنك تجزئة وشركات افتراضي، مصر / دول الخليج) · المعايير: PCI DSS v4.0.1 · ISO/IEC 27001:2022 · NIST CSF 2.0 · NIST SP 800-53 Rev. 5",
+  tabChecklist:"قائمة التدقيق", tabPlan:"خطة العمل حسب الأولوية",
+  total:"إجمالي البنود", met:"مستوفى", partial:"مستوفى جزئياً", notmet:"غير مستوفى", none:"لم يُقيَّم",
+  search:"ابحث في البنود أو الأسئلة أو الضوابط (مثل MFA أو 8.4.2 أو SC-7)…",
+  allRisk:"كل مستويات الخطورة", hideMet:"إخفاء البنود المستوفاة", expand:"توسيع الكل", collapse:"طي الكل",
+  reset:"إعادة ضبط التدقيق", confirm:"اضغط مرة أخرى للتأكيد", allDomains:"كل المجالات",
+  section:"المجال", stdCtrl:"المعيار والضابط", question:"سؤال التدقيق", actions:"الإجراءات المرتبطة",
+  riskSev:"الخطورة", urgency:"الاستعجال", owner:"الجهة المسؤولة", just:"المبرر", course:"ارتباط بالمقرر",
+  notes:"رد العميل / ملاحظات", notesPh:"سجّل ما قاله العميل وأي دليل تم عرضه…",
+  bMet:"✓ مستوفى", bPartial:"◐ مستوفى جزئياً", bNot:"✗ غير مستوفى", bClear:"مسح",
+  risk:"الخطورة", noMatch:"لا توجد بنود مطابقة لعوامل التصفية الحالية.",
+  planTitle:"قائمة الثغرات الأمنية غير المعالجة مرتبة حسب الأولوية",
+  planNote:"تشمل كل بند تم تقييمه <b>غير مستوفى</b> أو <b>مستوفى جزئياً</b>، مرتبة حسب الاستعجال (الأعلى أولاً) ثم حسب الخطورة. البنود التي لم تُقيَّم بعد مدرجة بشكل منفصل.",
+  print:"طباعة / حفظ PDF", csv:"تصدير CSV",
+  thItem:"البند", thGap:"الثغرة", thStatus:"الحالة", thRisk:"الخطورة", thUrg:"الاستعجال", thOwner:"المسؤول", thActions:"الإجراءات المطلوبة", thStd:"المعايير",
+  client:"العميل:", emptyPlan:"لا توجد ثغرات غير معالجة بعد. قيّم البنود بـ <b>غير مستوفى</b> أو <b>مستوفى جزئياً</b> في قائمة التدقيق لتظهر هنا حسب الأولوية.",
+  pending:"لم يُقيَّم بعد",
+  legend:"<b>مقياس التقييم.</b> الخطورة = الأثر المتوقع على الأعمال إذا تم استغلال الثغرة (عالية / متوسطة / منخفضة). الاستعجال = الإطار الزمني للمعالجة: فوري (0–72 ساعة) · عالٍ (أسبوع–أسبوعين) · متوسط (1–3 أشهر) · مخطط (3–6 أشهر). مرّر المؤشر فوق مرجع المعيار لرؤية ملخص المتطلب، واضغط عليه لفتح المصدر الرسمي ومعرفة مكان الضابط. ملخصات المتطلبات صياغتنا الخاصة بلغة مبسطة، والنص الرسمي للمعيار هو المرجع.",
+  srcClick:"اضغط لعرض المصدر", whatReq:"ما الذي يتطلبه (ملخص):", where:"مكان المرجع: ", open:"فتح المصدر الرسمي ↗", close:"إغلاق",
+  lang:"English"
+ },
+ risk:{High:"عالية", Medium:"متوسطة", Low:"منخفضة"},
+ urg:["فوري (0–72 ساعة)","عالٍ (أسبوع–أسبوعين)","متوسط (1–3 أشهر)","مخطط (3–6 أشهر)"],
+ dom:{IAM:"التحكم في الوصول وإدارة الهوية", NET:"أمن الشبكات والبنية التحتية", DAT:"حماية البيانات والتشفير", VUL:"إدارة الأصول والثغرات", IRC:"الاستجابة للحوادث والمراقبة واستمرارية الأعمال", VEN:"مخاطر الموردين وسلسلة التوريد"},
+ src:{
+  PCI:"افتح وثيقة PCI DSS v4.0.1 من مكتبة وثائق PCI SSC وابحث عن رقم المتطلب.",
+  ISO:"الملحق A، الجدول A.1 يسرد الضابط. إرشادات التطبيق لنفس الرقم موجودة في ISO/IEC 27002:2022.",
+  CSF:"الملحق A (CSF Core) في وثيقة NIST CSWP 29. ابحث عن رمز الفئة الفرعية في ملف PDF.",
+  SP:"الفصل 3 (كتالوج الضوابط). ابحث عن رمز الضابط في ملف PDF."
+ }
+};
+
+// Standard references: [title, summary]
+const AR_REF = {
+ "PCI 1.2.1":["معايير إعداد ضوابط أمن الشبكة","يجب تحديد قواعد وإعدادات الجدران النارية وضوابط أمن الشبكة الأخرى وتطبيقها والمحافظة عليها."],
+ "PCI 1.3.1":["تقييد حركة المرور الواردة إلى بيئة بيانات حاملي البطاقات","لا يُسمح بدخول بيئة بيانات البطاقات إلا بحركة المرور الضرورية فعلاً، وكل ما عداها يُرفض."],
+ "PCI 2.2.1":["معايير إعداد الأنظمة","يجب وجود معايير تقوية لكل مكونات النظام تعالج الثغرات المعروفة وتتبع الإرشادات المعتمدة في الصناعة."],
+ "PCI 2.2.7":["تشفير الوصول الإداري عن بُعد","أي وصول إداري لا يتم من وحدة التحكم المباشرة يجب أن يستخدم تشفيراً قوياً."],
+ "PCI 3.2.1":["تقليل تخزين بيانات الحساب","خزّن فقط بيانات الحساب التي تحتاجها، ولفترة احتفاظ محددة، ثم احذفها بشكل آمن."],
+ "PCI 3.3.1":["عدم الاحتفاظ ببيانات المصادقة الحساسة بعد التفويض","لا يجوز الاحتفاظ ببيانات الشريط المغناطيسي الكاملة أو CVV2 أو كتل الرقم السري بعد اعتماد المعاملة."],
+ "PCI 3.4.1":["إخفاء رقم البطاقة عند العرض","تُخفى أرقام البطاقات على الشاشات بحيث لا يرى أكثر من أول ستة وآخر أربعة أرقام إلا من لديه حاجة عمل."],
+ "PCI 3.5.1":["جعل رقم البطاقة غير مقروء أينما خُزّن","يجب حماية أرقام البطاقات المخزنة بالتشفير القوي أو الترميز (Tokenization) أو الاقتطاع أو التجزئة بمفتاح."],
+ "PCI 3.6.1":["إجراءات حماية المفاتيح","يجب حماية المفاتيح التي تحمي بيانات الحساب المخزنة من الكشف وسوء الاستخدام، وقصر الوصول إليها على أقل عدد من الأمناء."],
+ "PCI 3.7.1":["توليد مفاتيح قوية","يجب أن تشمل إجراءات إدارة المفاتيح توليد مفاتيح تشفير قوية."],
+ "PCI 3.7.4":["تغيير المفاتيح عند انتهاء فترة صلاحيتها","يجب تغيير المفاتيح عند وصولها إلى نهاية فترة الاستخدام المحددة لها (Cryptoperiod)."],
+ "PCI 4.2.1":["تشفير قوي لأرقام البطاقات عبر الشبكات العامة","بيانات البطاقات المرسلة عبر الشبكات العامة المفتوحة يجب أن تستخدم تشفيراً قوياً بشهادات موثوقة وإصدارات بروتوكول آمنة فقط."],
+ "PCI 5.2.1":["تثبيت برامج مكافحة البرمجيات الخبيثة","تعمل برامج مكافحة البرمجيات الخبيثة على كل مكونات النظام، باستثناء الموثّق أنه غير معرّض للخطر."],
+ "PCI 5.3.1":["تحديث برامج مكافحة البرمجيات الخبيثة","تبقى برامج المكافحة وتواقيعها محدّثة من خلال التحديث التلقائي."],
+ "PCI 5.4.1":["الحماية من التصيد الاحتيالي","يجب وجود عمليات وآليات آلية لاكتشاف هجمات التصيد وحماية الموظفين منها."],
+ "PCI 6.3.1":["تحديد الثغرات وتصنيف خطورتها","تُحدَّد الثغرات الأمنية الجديدة من مصادر موثوقة ويُعطى كل منها تصنيفاً للخطورة."],
+ "PCI 6.3.3":["تثبيت التحديثات الأمنية بسرعة","يجب تثبيت التحديثات الأمنية الحرجة خلال شهر واحد من صدورها."],
+ "PCI 6.4.2":["حماية آلية لتطبيقات الويب العامة","تطبيقات الويب المكشوفة للعامة تكون خلف حل تقني آلي (مثل WAF) يكتشف هجمات الويب ويحجبها."],
+ "PCI 7.2.2":["الوصول حسب الوظيفة وأقل صلاحية","تُمنح الصلاحيات حسب التصنيف الوظيفي وبأقل قدر يحتاجه أداء العمل."],
+ "PCI 7.2.4":["مراجعة الصلاحيات كل ستة أشهر","تُراجع جميع حسابات المستخدمين وصلاحياتهم مرة كل ستة أشهر على الأقل."],
+ "PCI 8.2.1":["معرّفات مستخدم فريدة","يحصل كل مستخدم على معرّف فريد قبل السماح له بالوصول إلى مكونات النظام أو بيانات البطاقات."],
+ "PCI 8.2.6":["إزالة الحسابات غير النشطة","تُزال أو تُعطَّل حسابات المستخدمين غير النشطة لأكثر من 90 يوماً."],
+ "PCI 8.2.7":["وصول الأطراف الخارجية عن بُعد عند الحاجة فقط","حسابات الدعم الفني للأطراف الخارجية تُفعَّل فقط للمدة اللازمة وتُعطَّل بعدها، ويُراقب استخدامها."],
+ "PCI 8.3.4":["قفل الحساب","تؤدي محاولات الدخول الفاشلة المتكررة إلى قفل الحساب (بحد أقصى 10 محاولات، والقفل 30 دقيقة على الأقل أو حتى التحقق من الهوية)."],
+ "PCI 8.3.6":["طول كلمة المرور وتعقيدها","كلمات المرور 12 حرفاً على الأقل (أو 8 إن لم يدعم النظام 12) وتحتوي على حروف وأرقام."],
+ "PCI 8.4.1":["المصادقة متعددة العوامل للوصول الإداري","المصادقة متعددة العوامل مطلوبة لكل وصول إداري غير مباشر إلى بيئة بيانات البطاقات."],
+ "PCI 8.4.2":["المصادقة متعددة العوامل لكل وصول إلى بيئة البطاقات","المصادقة متعددة العوامل مطلوبة لكل وصول إلى بيئة بيانات البطاقات، وليس للمسؤولين أو المستخدمين عن بُعد فقط."],
+ "PCI 8.4.3":["المصادقة متعددة العوامل للوصول عن بُعد","المصادقة متعددة العوامل مطلوبة لكل وصول عن بُعد من خارج الشبكة قد يصل إلى بيئة البطاقات."],
+ "PCI 9.4.6":["إتلاف الوسائط الورقية","تُفرم الأوراق التي تحتوي على بيانات البطاقات تقطيعاً متقاطعاً أو تُحرق أو تُعجن عند انتهاء الحاجة إليها."],
+ "PCI 9.4.7":["إتلاف الوسائط الإلكترونية","تُتلف الوسائط الإلكترونية التي تحتوي على بيانات البطاقات أو تُجعل غير قابلة للاسترجاع عند انتهاء الحاجة إليها."],
+ "PCI 10.2.1":["تفعيل سجلات التدقيق","سجلات التدقيق مفعّلة ونشطة لكل مكونات النظام وبيانات البطاقات."],
+ "PCI 10.4.1":["مراجعة السجلات يومياً","تُراجع الأحداث الأمنية وسجلات الأنظمة الحرجة مرة يومياً على الأقل."],
+ "PCI 10.5.1":["الاحتفاظ بالسجلات","تُحفظ سجلات التدقيق 12 شهراً على الأقل، مع إتاحة آخر ثلاثة أشهر فوراً للتحليل."],
+ "PCI 10.6.1":["مزامنة الساعات","تُزامن ساعات الأنظمة بتقنية مزامنة الوقت حتى تتطابق أوقات السجلات."],
+ "PCI 11.3.1":["فحص الثغرات الداخلي كل ربع سنة","يُجرى فحص داخلي للثغرات كل ثلاثة أشهر على الأقل، وتُعالج النتائج العالية والحرجة ويُعاد الفحص."],
+ "PCI 11.3.2":["فحص خارجي كل ربع سنة عبر ASV","يُجرى الفحص الخارجي كل ثلاثة أشهر على الأقل بواسطة جهة فحص معتمدة من PCI (ASV)."],
+ "PCI 11.4.2":["اختبار اختراق داخلي سنوي","يُجرى اختبار الاختراق الداخلي مرة سنوياً على الأقل وبعد أي تغييرات كبيرة."],
+ "PCI 11.4.3":["اختبار اختراق خارجي سنوي","يُجرى اختبار الاختراق الخارجي مرة سنوياً على الأقل وبعد أي تغييرات كبيرة."],
+ "PCI 11.4.5":["اختبار التقسيم الشبكي","إذا استُخدم التقسيم لتقليل نطاق PCI، يُختبر سنوياً على الأقل لإثبات عزله لبيئة البطاقات."],
+ "PCI 11.5.1":["كشف التسلل أو منعه","تُستخدم تقنيات IDS/IPS لكشف أو منع التسلل على حدود بيئة البطاقات ونقاطها الحرجة."],
+ "PCI 12.3.3":["مراجعة سنوية لخوارزميات التشفير والبروتوكولات","توثَّق مجموعات التشفير والبروتوكولات المستخدمة وتُراجع مرة كل 12 شهراً على الأقل."],
+ "PCI 12.5.1":["جرد المكونات ضمن النطاق","يُحتفظ بجرد محدّث لمكونات النظام الخاضعة لـ PCI DSS مع وصف وظيفة كل منها."],
+ "PCI 12.6.1":["برنامج التوعية الأمنية","برنامج توعية رسمي يعرّف جميع الموظفين بالسياسة الأمنية ودورهم في حماية بيانات البطاقات."],
+ "PCI 12.8.1":["قائمة مزودي الخدمات","يُحتفظ بقائمة بكل مزودي الخدمات الذين يخزنون أو يعالجون أو ينقلون بيانات الحساب أو قد يؤثرون على أمنها."],
+ "PCI 12.8.2":["اتفاقيات مكتوبة مع المزودين","تتضمن الاتفاقيات المكتوبة إقرار المزود بمسؤوليته عن أمن بيانات الحساب."],
+ "PCI 12.8.3":["العناية الواجبة قبل التعاقد","تُتبع عملية عناية واجبة معتمدة قبل التعاقد مع أي مزود خدمة جديد."],
+ "PCI 12.8.4":["متابعة سنوية لامتثال المزود","برنامج لمتابعة حالة امتثال كل مزود لـ PCI DSS مرة كل 12 شهراً على الأقل."],
+ "PCI 12.8.5":["مصفوفة المسؤوليات","يُوثَّق أي متطلبات PCI DSS يديرها المزود وأيها يديرها البنك وأيها مشترك."],
+ "PCI 12.10.1":["خطة الاستجابة للحوادث","توجد خطة استجابة للحوادث جاهزة للتفعيل عند الاشتباه في حادث أو تأكيده."],
+ "PCI 12.10.2":["مراجعة واختبار سنوي لخطة الاستجابة","تُراجع خطة الاستجابة وتُحدَّث وتُختبر مرة كل 12 شهراً على الأقل."],
+ "PCI 12.10.4":["تدريب فريق الاستجابة","يُدرَّب الموظفون المسؤولون عن الاستجابة للحوادث على مهامهم بشكل دوري."],
+ "ISO A.5.3":["الفصل بين المهام","تُفصل المهام والمسؤوليات المتعارضة حتى لا يستطيع شخص واحد إتمام إجراء حساس بمفرده."],
+ "ISO A.5.9":["جرد المعلومات والأصول المرتبطة بها","يُعدّ ويُحدَّث جرد للمعلومات والأصول المرتبطة بها مع تحديد مالك لكل منها."],
+ "ISO A.5.12":["تصنيف المعلومات","تُصنَّف المعلومات حسب السرية والسلامة والتوافر ومتطلبات الأطراف المعنية."],
+ "ISO A.5.15":["التحكم في الوصول","تُحدَّد قواعد الوصول المادي والمنطقي بناءً على متطلبات العمل والأمن."],
+ "ISO A.5.16":["إدارة الهوية","تُدار دورة حياة الهويات بالكامل."],
+ "ISO A.5.17":["معلومات المصادقة","يُضبط تخصيص وإدارة معلومات المصادقة (كلمات المرور والرموز)."],
+ "ISO A.5.18":["حقوق الوصول","تُمنح حقوق الوصول وتُراجع وتُعدّل وتُلغى وفق سياسة التحكم في الوصول."],
+ "ISO A.5.19":["أمن المعلومات في العلاقات مع الموردين","تُحدَّد عمليات لإدارة المخاطر الأمنية الناتجة عن استخدام منتجات الموردين أو خدماتهم."],
+ "ISO A.5.20":["معالجة أمن المعلومات في اتفاقيات الموردين","يُتفق مع كل مورد على المتطلبات الأمنية المناسبة لنوع العلاقة."],
+ "ISO A.5.21":["إدارة أمن المعلومات في سلسلة توريد تقنية المعلومات","توجد عمليات لإدارة المخاطر الأمنية في سلسلة توريد منتجات وخدمات تقنية المعلومات."],
+ "ISO A.5.22":["مراقبة خدمات الموردين ومراجعتها وإدارة التغيير فيها","تُراقب الممارسات الأمنية للموردين وجودة خدماتهم وتُراجع وتُقيَّم بانتظام."],
+ "ISO A.5.24":["التخطيط والتحضير لإدارة الحوادث الأمنية","تُخطط وتُحدَّد مسبقاً عمليات إدارة الحوادث والأدوار والمسؤوليات."],
+ "ISO A.5.26":["الاستجابة للحوادث الأمنية","يُستجاب للحوادث وفق الإجراءات الموثقة."],
+ "ISO A.5.29":["أمن المعلومات أثناء التعطّل","يُحافظ على مستوى مناسب من الأمن أثناء أي تعطّل."],
+ "ISO A.5.30":["جاهزية تقنية المعلومات لاستمرارية الأعمال","تُخطط جاهزية تقنية المعلومات وتُطبق وتُختبر وفق أهداف استمرارية الأعمال."],
+ "ISO A.6.3":["التوعية والتعليم والتدريب في أمن المعلومات","يتلقى الموظفون التوعية والتدريب المناسبين مع تحديثات منتظمة."],
+ "ISO A.6.7":["العمل عن بُعد","تُطبق إجراءات أمنية عند عمل الموظفين عن بُعد."],
+ "ISO A.7.2":["الدخول المادي","تُحمى المناطق الآمنة بضوابط دخول ونقاط وصول مناسبة."],
+ "ISO A.7.14":["التخلص الآمن من المعدات أو إعادة استخدامها","تُفحص وسائط التخزين للتأكد من إزالة البيانات الحساسة أو الكتابة فوقها بأمان قبل التخلص منها أو إعادة استخدامها."],
+ "ISO A.8.2":["حقوق الوصول المميز","يُقيَّد ويُدار تخصيص واستخدام صلاحيات الوصول المميز."],
+ "ISO A.8.5":["المصادقة الآمنة","تُطبق تقنيات وإجراءات مصادقة آمنة حسب قيود الوصول."],
+ "ISO A.8.7":["الحماية من البرمجيات الخبيثة","تُطبق الحماية من البرمجيات الخبيثة مدعومة بتوعية المستخدمين."],
+ "ISO A.8.8":["إدارة الثغرات التقنية","تُجمع المعلومات عن الثغرات التقنية ويُقيَّم مدى التعرض لها وتُتخذ الإجراءات المناسبة."],
+ "ISO A.8.9":["إدارة الإعدادات","تُحدَّد الإعدادات الأمنية للأجهزة والبرامج والخدمات والشبكات وتُوثَّق وتُراقب وتُراجع."],
+ "ISO A.8.10":["حذف المعلومات","تُحذف المعلومات عند انتهاء الحاجة إليها."],
+ "ISO A.8.11":["إخفاء البيانات","يُستخدم إخفاء البيانات وفق سياسة التحكم في الوصول ومتطلبات العمل."],
+ "ISO A.8.12":["منع تسرب البيانات","تُطبق إجراءات منع تسرب البيانات على الأنظمة والشبكات والأجهزة التي تتعامل مع معلومات حساسة."],
+ "ISO A.8.13":["النسخ الاحتياطي للمعلومات","تُحفظ نسخ احتياطية من المعلومات والبرامج والأنظمة وتُختبر بانتظام."],
+ "ISO A.8.15":["التسجيل (السجلات)","تُنتج سجلات الأنشطة والاستثناءات والأعطال وتُخزَّن وتُحمى وتُحلَّل."],
+ "ISO A.8.16":["أنشطة المراقبة","تُراقب الشبكات والأنظمة والتطبيقات لاكتشاف السلوك غير الطبيعي واتخاذ الإجراء المناسب."],
+ "ISO A.8.17":["مزامنة الساعات","تُزامن ساعات أنظمة معالجة المعلومات مع مصادر وقت معتمدة."],
+ "ISO A.8.20":["أمن الشبكات","تُؤمَّن الشبكات وأجهزتها وتُدار وتُضبط لحماية المعلومات في الأنظمة والتطبيقات."],
+ "ISO A.8.22":["فصل الشبكات","تُفصل مجموعات الخدمات والمستخدمين والأنظمة داخل شبكات المؤسسة."],
+ "ISO A.8.24":["استخدام التشفير","تُحدَّد وتُطبق قواعد الاستخدام الفعال للتشفير، بما في ذلك إدارة مفاتيح التشفير."],
+ "ISO A.8.26":["متطلبات أمن التطبيقات","تُحدَّد المتطلبات الأمنية وتُعتمد عند تطوير التطبيقات أو شرائها."],
+ "ISO A.8.33":["بيانات الاختبار","تُختار بيانات الاختبار وتُحمى وتُدار بشكل مناسب."],
+ "CSF PR.AA-01":["إدارة الهويات وبيانات الاعتماد","تدير المؤسسة هويات وبيانات اعتماد المستخدمين والخدمات والأجهزة المصرّح لها."],
+ "CSF PR.AA-03":["مصادقة المستخدمين والخدمات والأجهزة","تتم مصادقة المستخدمين والخدمات والأجهزة."],
+ "CSF PR.AA-05":["أقل صلاحية والفصل بين المهام","تُحدَّد صلاحيات الوصول وتُدار وتُطبق وتُراجع وفق مبدأ أقل صلاحية والفصل بين المهام."],
+ "CSF PR.AA-06":["إدارة الوصول المادي","يُدار الوصول المادي إلى الأصول ويُراقب ويُطبق حسب المخاطر."],
+ "CSF PR.AT-01":["التوعية والتدريب","يحصل الموظفون على التوعية والتدريب لأداء مهامهم مع مراعاة المخاطر السيبرانية."],
+ "CSF PR.DS-01":["حماية البيانات المخزنة","تُحمى سرية وسلامة وتوافر البيانات المخزنة."],
+ "CSF PR.DS-02":["حماية البيانات أثناء النقل","تُحمى سرية وسلامة وتوافر البيانات أثناء النقل."],
+ "CSF PR.DS-10":["حماية البيانات أثناء الاستخدام","تُحمى سرية وسلامة وتوافر البيانات أثناء الاستخدام."],
+ "CSF PR.DS-11":["النسخ الاحتياطية","تُنشأ نسخ احتياطية من البيانات وتُحمى وتُحفظ وتُختبر."],
+ "CSF PR.PS-01":["إدارة الإعدادات","تُعتمد وتُطبق ممارسات إدارة الإعدادات."],
+ "CSF PR.PS-02":["صيانة البرمجيات واستبدالها وإزالتها","تُصان البرمجيات وتُستبدل وتُزال بما يتناسب مع المخاطر."],
+ "CSF PR.IR-01":["حماية الشبكات من الوصول غير المصرح به","تُحمى الشبكات والبيئات من الوصول والاستخدام المنطقي غير المصرح به."],
+ "CSF PR.IR-04":["سعة كافية لضمان التوافر","يُحافظ على سعة موارد كافية لضمان التوافر."],
+ "CSF ID.AM-01":["جرد الأجهزة","يُحتفظ بجرد للأجهزة التي تديرها المؤسسة."],
+ "CSF ID.AM-02":["جرد البرمجيات والخدمات","يُحتفظ بجرد للبرمجيات والخدمات والأنظمة التي تديرها المؤسسة."],
+ "CSF ID.AM-08":["دورة حياة الأصول","تُدار الأنظمة والأجهزة والبرمجيات والخدمات والبيانات طوال دورة حياتها."],
+ "CSF ID.RA-01":["تحديد الثغرات","تُحدَّد الثغرات في الأصول ويُتحقق منها وتُسجَّل."],
+ "CSF DE.CM-01":["مراقبة الشبكات","تُراقب الشبكات وخدماتها لاكتشاف الأحداث الضارة المحتملة."],
+ "CSF DE.CM-09":["مراقبة بيئات الحوسبة","تُراقب الأجهزة والبرمجيات وبيئات التشغيل وبياناتها لاكتشاف الأحداث الضارة المحتملة."],
+ "CSF RS.MA-01":["تنفيذ خطة الاستجابة","تُنفذ خطة الاستجابة للحوادث بالتنسيق مع الأطراف المعنية عند إعلان الحادث."],
+ "CSF RC.RP-01":["تنفيذ خطة التعافي","يُنفذ جزء التعافي من خطة الاستجابة عند بدئه."],
+ "CSF GV.SC-05":["متطلبات العقود مع الموردين","تُحدَّد متطلبات أمن سلسلة التوريد وتُرتَّب أولوياتها وتُدرج في العقود مع الموردين."],
+ "CSF GV.SC-06":["العناية الواجبة تجاه الموردين","يُجرى التخطيط والعناية الواجبة قبل الدخول في علاقات رسمية مع الموردين."],
+ "CSF GV.SC-07":["مراقبة مخاطر الموردين","تُفهم مخاطر الموردين وتُسجل وتُقيَّم ويُستجاب لها وتُراقب طوال العلاقة."],
+ "CSF GV.SC-08":["إشراك الموردين في التخطيط للحوادث","يُشرك الموردون المعنيون في أنشطة التخطيط للحوادث والاستجابة لها والتعافي منها."],
+ "SP AC-2":["إدارة الحسابات","تُحدَّد الحسابات وتُعتمد وتُنشأ وتُراقب وتُراجع وتُعطَّل عبر عملية مُدارة."],
+ "SP AC-5":["الفصل بين المهام","تُحدَّد المهام وتُوثَّق وتُفصل حتى لا يستطيع شخص واحد إساءة استخدام النظام دون تواطؤ."],
+ "SP AC-6":["أقل صلاحية","لا يُسمح إلا بالوصول اللازم لأداء المهام المكلّف بها."],
+ "SP AC-6(5)":["أقل صلاحية | الحسابات المميزة","تُقصر الحسابات المميزة على أشخاص أو أدوار محددة بالاسم."],
+ "SP AC-6(9)":["أقل صلاحية | تسجيل استخدام الوظائف المميزة","يُسجَّل تنفيذ الوظائف المميزة."],
+ "SP AC-17":["الوصول عن بُعد","يُوثَّق كل نوع من الوصول عن بُعد وتُحدَّد قيود استخدامه ويُعتمد قبل السماح بالاتصال."],
+ "SP AT-2":["التوعية والتدريب","يتلقى المستخدمون تدريباً توعوياً في الأمن والخصوصية، بما في ذلك الهندسة الاجتماعية والتصيد."],
+ "SP AU-2":["تسجيل الأحداث","تُحدَّد أنواع الأحداث التي يجب تسجيلها ويُفعَّل التسجيل لها."],
+ "SP AU-6":["مراجعة سجلات التدقيق وتحليلها والإبلاغ عنها","تُراجع السجلات وتُحلل لاكتشاف أي نشاط غير مناسب أو غير معتاد ويُبلَّغ عن النتائج."],
+ "SP AU-11":["الاحتفاظ بسجلات التدقيق","تُحفظ السجلات لفترة محددة لدعم التحقيقات والمتطلبات التنظيمية."],
+ "SP CA-8":["اختبار الاختراق","يُجرى اختبار الاختراق على أنظمة محددة وبوتيرة محددة."],
+ "SP CM-2":["الإعداد الأساسي","يُعدّ ويُوثَّق ويُحافظ على إعداد أساسي محدّث تحت ضبط الإعدادات."],
+ "SP CM-8":["جرد مكونات النظام","يُعدّ ويُوثَّق جرد دقيق ومحدّث لمكونات النظام."],
+ "SP CP-4":["اختبار خطة الطوارئ","تُختبر خطة الطوارئ لتحديد فاعليتها وجاهزيتها."],
+ "SP CP-9":["النسخ الاحتياطي للنظام","تؤخذ نسخ احتياطية من بيانات المستخدمين والنظام والوثائق مع حماية سريتها وسلامتها."],
+ "SP CP-10":["استعادة النظام وإعادة بنائه","يمكن استعادة النظام وإعادته إلى حالة معروفة بعد التعطل أو الفشل."],
+ "SP IA-2":["التعريف والمصادقة (مستخدمو المؤسسة)","يُعرَّف مستخدمو المؤسسة بشكل فريد وتتم مصادقتهم."],
+ "SP IA-2(1)":["IA-2 | المصادقة متعددة العوامل للحسابات المميزة","تُطبق المصادقة متعددة العوامل للوصول إلى الحسابات المميزة."],
+ "SP IA-5":["إدارة وسائل المصادقة","تُدار وسائل المصادقة (كلمات المرور والرموز والمفاتيح) بما في ذلك قواعد القوة والتغيير والحماية."],
+ "SP IR-3":["اختبار الاستجابة للحوادث","تُختبر قدرة الاستجابة للحوادث لتحديد فاعليتها."],
+ "SP IR-8":["خطة الاستجابة للحوادث","تُعدّ خطة الاستجابة للحوادث وتُعتمد وتُوزع وتُحدَّث باستمرار."],
+ "SP MP-6":["تعقيم الوسائط","تُعقَّم الوسائط قبل التخلص منها أو تسليمها أو إعادة استخدامها بأساليب تناسب حساسية البيانات."],
+ "SP PE-3":["التحكم في الوصول المادي","تُطبق صلاحيات الوصول المادي عند نقاط الدخول والخروج من المنشأة."],
+ "SP RA-5":["مراقبة الثغرات وفحصها","تُفحص الأنظمة بحثاً عن الثغرات وفق جدول محدد وتُحلل النتائج وتُعالج."],
+ "SP SA-9":["خدمات الأنظمة الخارجية","يجب أن يلتزم مزودو الخدمات الخارجية بمتطلبات المؤسسة الأمنية، ويُراقب التزامهم."],
+ "SP SA-22":["مكونات النظام غير المدعومة","تُستبدل مكونات النظام عند توقف دعم المورّد لها، أو يُبرَّر الاستثناء ويُوثَّق."],
+ "SP SC-5":["الحماية من حجب الخدمة","يحمي النظام من هجمات حجب الخدمة أو يحدّ من آثارها."],
+ "SP SC-7":["حماية الحدود","تُراقب الاتصالات وتُضبط عند الحدود الخارجية والداخلية الرئيسية، وتوضع المكونات العامة في شبكات فرعية منفصلة."],
+ "SP SC-8":["سرية وسلامة البيانات المنقولة","تُحمى سرية وسلامة المعلومات المنقولة."],
+ "SP SC-12":["إنشاء مفاتيح التشفير وإدارتها","تُنشأ مفاتيح التشفير وتُدار وفق متطلبات محددة للتوليد والتوزيع والتخزين والوصول والإتلاف."],
+ "SP SC-13":["الحماية بالتشفير","تُستخدم أنواع تشفير معتمدة لكل استخدام محدد."],
+ "SP SC-28":["حماية المعلومات المخزنة","تُحمى سرية وسلامة المعلومات المخزنة."],
+ "SP SI-2":["معالجة العيوب","تُحدَّد عيوب النظام ويُبلَّغ عنها وتُصحَّح، وتُثبت التحديثات الأمنية خلال فترات محددة."],
+ "SP SI-3":["الحماية من الشيفرات الخبيثة","تُطبق الحماية من الشيفرات الخبيثة عند نقاط الدخول والخروج وتُحدَّث باستمرار."],
+ "SP SI-4":["مراقبة النظام","يُراقب النظام لاكتشاف الهجمات ومؤشراتها والاتصالات غير المصرح بها."],
+ "SP SR-6":["تقييم الموردين ومراجعتهم","تُقيَّم مخاطر سلسلة التوريد للموردين والمقاولين وتُراجع بوتيرة محددة."]
+};
+
+// Items: {t, q, a[], o, j, lec}
+const AR_ITEMS = {
+"IAM-01":{t:"لكل شخص حساب دخول خاص به. لا توجد حسابات مشتركة.",
+ q:"هل يدخل كل موظف ومقاول ومسؤول نظام يتعامل مع النظام المصرفي الأساسي أو أنظمة البطاقات بمعرّف فريد خاص به؟ هل توجد أي حسابات مشتركة أو عامة (مثل \"teller1\" أو \"admin\")؟",
+ a:["استخرج قائمة المستخدمين من النظام المصرفي الأساسي ونظام إدارة البطاقات وActive Directory وابحث عن الحسابات العامة أو المشتركة.","لكل حساب مشترك: خصّصه لشخص محدد بالاسم أو عطّله.","تأكد أن الموظف الجديد لا يحصل على وصول قبل أن تنشئ الموارد البشرية سجله ويُنشأ له معرّف فريد.","تحسين: اربط كل حساب برقم الموظف في نظام الموارد البشرية لاكتشاف المغادرين تلقائياً."],
+ o:"فريق إدارة الهوية والوصول / عمليات تقنية المعلومات",
+ j:"إذا اشترك خمسة صرّافين في حساب واحد ووقع تحويل احتيالي، لا يستطيع البنك إثبات من قام به. المعرّفات الفريدة أساس كل سجل تدقيق وأساس عدم الإنكار.",
+ lec:"المحاضرة 2 – التحكم في الوصول والمساءلة"},
+"IAM-02":{t:"المصادقة متعددة العوامل مطلوبة لكل وصول إلى أنظمة البطاقات والنظام المصرفي الأساسي.",
+ q:"هل تُفرض المصادقة متعددة العوامل على كل دخول إلى بيئة بيانات البطاقات والنظام المصرفي الأساسي، بما في ذلك الموظفون داخل شبكة المكتب، وليس فقط المستخدمين عن بُعد؟",
+ a:["اختبر تسجيل الدخول من جهاز في أحد الفروع ومن خلال VPN وتأكد من طلب عامل ثانٍ في الحالتين.","اجمع أي أنظمة أو مستخدمين مستثنين من MFA واطلب مبرراً مكتوباً لكل منهم.","تأكد أن العوامل مستقلة فعلاً (مثل كلمة مرور + تطبيق مصادقة، وليس كلمة مرور + سؤال أمان).","تحسين: انقل المسؤولين إلى مصادقة مقاومة للتصيد (مفاتيح FIDO2)."],
+ o:"فريق إدارة الهوية والوصول",
+ j:"كلمات المرور المسروقة هي أكثر طرق الدخول شيوعاً إلى شبكات البنوك. منذ PCI DSS v4.0 أصبحت MFA مطلوبة لكل وصول إلى بيئة البطاقات، لذا فالثغرة هنا خطر اختراق ومخالفة امتثال معاً.",
+ lec:"المحاضرة 2 – المصادقة"},
+"IAM-03":{t:"الوصول حسب الدور الوظيفي، ولا أحد يستطيع اعتماد عملية دفع أنشأها بنفسه.",
+ q:"هل تُمنح صلاحيات الأنظمة المصرفية حسب الدور وبأقل قدر لازم؟ وفي المدفوعات والتحويلات، هل يفرض النظام مبدأ المُنشئ والمُعتمِد (شخص يُنشئ وآخر يعتمد)؟",
+ a:["احصل على مصفوفة الأدوار (صرّاف، مدير فرع، خزينة، مسؤول تقنية) وقارنها بالصلاحيات الفعلية لعينة من 10 مستخدمين.","حاول إنشاء دفعة واعتمادها بنفس المستخدم في بيئة الاختبار؛ يجب أن يُمنع ذلك.","أزل أي صلاحيات لا يبررها الدور.","تأكد أن مسؤولي تقنية المعلومات لا يستطيعون اعتماد معاملات الأعمال."],
+ o:"فريق إدارة الهوية والوصول / العمليات",
+ j:"مبدأ أقل صلاحية يحدّ مما يمكن للمهاجم أو الموظف غير الأمين فعله بحساب واحد. ومبدأ المُنشئ والمُعتمِد هو الضابط الرئيسي ضد الاحتيال الداخلي في المدفوعات.",
+ lec:"المحاضرة 2 – نماذج التحكم في الوصول (DAC / MAC / RBAC)"},
+"IAM-04":{t:"تُراجع صلاحيات الوصول كل 6 أشهر وتُزال حسابات المغادرين والحسابات غير النشطة.",
+ q:"كم مرة يراجع المديرون من يملك صلاحية الوصول إلى ماذا؟ وماذا يحدث لحسابات الموظفين المغادرين أو الذين لم يسجلوا الدخول منذ 90 يوماً؟",
+ a:["اطلب دليلاً على آخر مراجعتين للصلاحيات (موقّعة من مالكي الأنظمة).","قارن قائمة المغادرين من الموارد البشرية خلال آخر 6 أشهر بالحسابات النشطة.","استخرج تقريراً بالحسابات التي لم تُستخدم منذ 90 يوماً أو أكثر وعطّلها.","فعّل التعطيل التلقائي عند تسجيل الموارد البشرية انتهاء خدمة الموظف."],
+ o:"فريق إدارة الهوية والوصول / الموارد البشرية",
+ j:"ينتقل الموظفون بين الأدوار ويحتفظون بصلاحياتهم القديمة. وحسابات الموظفين السابقين طريق معروف للهجمات الانتقامية ومكان سهل لاختباء المهاجمين.",
+ lec:"المحاضرة 2 – التحكم في الوصول"},
+"IAM-05":{t:"حسابات المسؤولين منفصلة وقليلة ومحمية ومسجّلة.",
+ q:"هل يستخدم مسؤولو تقنية المعلومات حساباً إدارياً منفصلاً (غير حساب البريد اليومي) للمهام المميزة؟ كم عدد مسؤولي النطاق وقواعد البيانات، وهل تُسجَّل جلساتهم؟",
+ a:["احصر أعضاء مجموعات Domain Admins ومسؤولي قواعد البيانات والمستخدمين الخارقين في النظام المصرفي وبرّر كل عضو.","تأكد أن المسؤولين يستخدمون حساباً مميزاً منفصلاً مع MFA لكل دخول إداري.","تحقق من وجود أداة لإدارة الوصول المميز (PAM) تحفظ كلمات مرور المسؤولين وتسجّل الجلسات.","تأكد أن الإجراءات المميزة تُسجَّل وتُرسل إلى نظام SIEM."],
+ o:"البنية التحتية لتقنية المعلومات / فريق الأمن",
+ j:"يستطيع حساب المسؤول قراءة قاعدة بيانات العملاء بالكامل أو إيقاف التسجيل أو نشر برمجيات الفدية. المهاجمون يستهدفون هذه الحسابات أولاً، لذا تحتاج أقوى حماية.",
+ lec:"المحاضرة 2 – التحكم في الوصول؛ المحاضرة 9 – التهديدات الداخلية"},
+"IAM-06":{t:"كلمات المرور قوية والحسابات تُقفل بعد المحاولات الفاشلة المتكررة.",
+ q:"ما سياسة كلمات المرور للموظفين وحسابات الأنظمة (الحد الأدنى للطول والتعقيد)؟ هل يُقفل الحساب بعد عدة محاولات خاطئة؟",
+ a:["راجع سياسة كلمات المرور في النطاق وإعدادات النظام المصرفي: 12 حرفاً على الأقل تحتوي حروفاً وأرقاماً.","تأكد من القفل بعد 10 محاولات فاشلة كحد أقصى ولمدة 30 دقيقة على الأقل.","تأكد من تغيير كلمات المرور الافتراضية للموردين في كل الأنظمة.","افحص كلمات المرور الجديدة مقابل قوائم كلمات المرور المسرّبة."],
+ o:"فريق إدارة الهوية والوصول",
+ j:"كلمات المرور القصيرة تسقط بسرعة أمام هجمات القوة الغاشمة ورشّ كلمات المرور. والقفل يوقف التخمين الآلي.",
+ lec:"المحاضرة 3 – هجمات القوة الغاشمة"},
+"IAM-07":{t:"غرف الخوادم ومركز البيانات والخزائن تخضع لوصول مادي مضبوط ومسجّل.",
+ q:"من يستطيع الدخول فعلياً إلى مركز البيانات وغرف الخوادم في الفروع؟ هل يُضبط الدخول بالبطاقات أو البصمة ويُسجَّل؟ هل يرافَق الزوار؟",
+ a:["افحص مدخل مركز البيانات: قارئات البطاقات وكاميرات المراقبة وسجل الزوار.","قارن قائمة المصرّح لهم بدخول مركز البيانات بموظفي تقنية المعلومات الحاليين.","تأكد أن الزوار (ومنهم مهندسو الموردين) يسجّلون ويحملون بطاقات ويرافَقون.","تأكد أن خزائن الشبكة في الفروع مقفلة."],
+ o:"إدارة المرافق / الأمن المادي",
+ j:"من يصل مادياً إلى الأجهزة يستطيع توصيل جهاز أو سرقة قرص أو تجاوز ضوابط الشبكة تماماً. الأمن المنطقي لا قيمة له إذا استطاع أي شخص دخول غرفة الخوادم.",
+ lec:"المحاضرتان 2 و3 – الأمن المادي"},
+"IAM-08":{t:"الموظفون مدرَّبون على كشف التصيد، ورسائل التصيد تُفلتر.",
+ q:"هل يتلقى كل الموظفين تدريباً للتوعية الأمنية عند التعيين وسنوياً على الأقل؟ هل تُجرون محاكاة للتصيد، وهل توجد فلترة للبريد ضد التصيد؟",
+ a:["احصل على نسب إتمام التدريب لكل إدارة خلال آخر 12 شهراً.","اطلب نتائج آخر محاكاة تصيد (نسبة النقر ونسبة الإبلاغ).","تأكد من ضوابط بوابة البريد: SPF/DKIM/DMARC وفحص الروابط وعزل المرفقات.","أضف زر \"الإبلاغ عن تصيد\" يرسل الرسائل مباشرة إلى فريق الأمن."],
+ o:"فريق الأمن / الموارد البشرية",
+ j:"التصيد هو أكثر الخطوات الأولى شيوعاً في اختراقات البنوك، بما فيها طلبات الدفع المزيفة باسم الرئيس التنفيذي. الموظفون المدرَّبون هم خط الدفاع الأخير عندما يفشل الفلتر.",
+ lec:"المحاضرة 1 – التهديدات ونواقل الهجوم"},
+"NET-01":{t:"أنظمة البطاقات والنظام المصرفي الأساسي في قطاع شبكي معزول خاص بها.",
+ q:"هل بيئة بيانات البطاقات وشبكة النظام المصرفي الأساسي منفصلتان عن شبكات المكاتب والفروع وشبكة Wi-Fi للضيوف؟ هل تم اختبار هذا الفصل؟",
+ a:["راجع مخطط الشبكة وتأكد أن بيئة البطاقات في VLAN/منطقة خاصة خلف جدار ناري.","من جهاز موظف عادي ومن شبكة الضيوف، حاول الوصول إلى عناوين بيئة البطاقات؛ يجب أن يفشل ذلك.","اطلب تقرير آخر اختبار اختراق للتقسيم الشبكي.","تأكد أن المنافذ المفتوحة إلى بيئة البطاقات هي الضرورية فقط (الرفض افتراضياً)."],
+ o:"فريق الشبكات",
+ j:"بدون التقسيم، يستطيع حاسوب مصاب واحد في التسويق الوصول إلى قاعدة بيانات البطاقات. التقسيم يحصر الهجمات ويقلل نطاق PCI.",
+ lec:"المحاضرة 8 – أمن الشبكات"},
+"NET-02":{t:"قواعد الجدار الناري موثّقة ومبرّرة وتُراجع.",
+ q:"هل يوجد معيار موثّق لإعداد الجدران النارية والموجّهات؟ هل لكل قاعدة مالك ومبرر عمل، ومتى رُوجعت القواعد آخر مرة؟",
+ a:["صدّر قواعد الجدار الناري وابحث عن قواعد \"any-any\" وقواعد بلا تعليق أو مالك.","أزل أو ضيّق القواعد غير المستخدمة (صفر استخدام خلال 6 أشهر).","تأكد أن كل تغيير في القواعد يمر بإدارة التغيير مع اعتماد.","جدول مراجعة للقواعد كل 6 أشهر على الأقل."],
+ o:"فريق الشبكات",
+ j:"تتراكم في الجدران النارية مع الوقت قواعد قديمة وواسعة. قاعدة \"السماح بالكل\" منسية واحدة قد تلغي حماية المحيط بالكامل.",
+ lec:"المحاضرة 8 – أمن الشبكات"},
+"NET-03":{t:"الخدمات المصرفية عبر الإنترنت والهاتف محمية من هجمات حجب الخدمة الموزعة.",
+ q:"ما الحماية الموجودة إذا تعرضت الخدمات المصرفية عبر الإنترنت أو تطبيق الهاتف لهجوم DDoS؟ هل توجد خدمة تنقية لدى المزود، وهل اختُبرت؟",
+ a:["تأكد أن خدمة للتصدي لـ DDoS (لدى مزود الإنترنت أو سحابية) تغطي الخدمات المصرفية المكشوفة على الإنترنت.","تحقق من تفعيل الحماية من إغراق SYN (مثل SYN cookies) وتحديد المعدل على أجهزة الحافة.","تأكد أن الموجّهات تحجب البث الموجَّه (حماية من هجوم Smurf) وعناوين المصدر المزيفة.","أضف سيناريو DDoS إلى دليل الاستجابة للحوادث ونفّذ اختباراً."],
+ o:"فريق الشبكات / الخدمات المصرفية الرقمية",
+ j:"البنوك هدف رئيسي لهجمات DDoS. إذا لم يستطع العملاء الدخول أو الدفع يخسر البنك الإيرادات والثقة، وقد يُستخدم DDoS للتمويه أثناء اختراق حقيقي.",
+ lec:"المحاضرة 8 – إغراق SYN وهجوم Smurf وDDoS"},
+"NET-04":{t:"نظام IDS/IPS يراقب محاولات التسلل، بما فيها انتحال ARP في الشبكة الداخلية.",
+ q:"هل يوجد نظام لكشف التسلل أو منعه عند حدود بيئة البطاقات ونقاط داخلية رئيسية؟ هل تُكتشف أو تُمنع الهجمات الداخلية مثل تسميم ARP على المحوّلات؟",
+ a:["تأكد أن مستشعرات IDS/IPS تغطي محيط بيئة البطاقات وقطاع النظام المصرفي، وأن التواقيع محدّثة.","تحقق أن التنبيهات تصل إلى مركز العمليات الأمنية ويُستجاب لها فعلاً (عينة من 5 تنبيهات).","تأكد من تفعيل Dynamic ARP Inspection وDHCP snooping على محوّلات الوصول.","تحسين: أضف نظام كشف واستجابة شبكية (NDR) لحركة المرور الداخلية غير المعتادة."],
+ o:"العمليات الأمنية / فريق الشبكات",
+ j:"الجدار الناري يحدد فقط ما يُسمح به من حركة؛ أما IDS/IPS فيكتشف الهجمات المخفية داخل الحركة المسموح بها. تسميم ARP يسمح لشخص من الداخل بأن يصبح وسيطاً (MITM) في شبكة الفرع.",
+ lec:"المحاضرة 8 – تسميم ARP وانتحال TCP"},
+"NET-05":{t:"جدار ناري لتطبيقات الويب يحمي الخدمات المصرفية عبر الإنترنت والتطبيقات العامة.",
+ q:"هل الخدمات المصرفية عبر الإنترنت وواجهة API لتطبيق الهاتف وتطبيقات الويب العامة الأخرى محمية بجدار ناري لتطبيقات الويب (WAF) يحجب الهجمات تلقائياً؟",
+ a:["تأكد أن WAF يعمل في وضع الحجب (وليس المراقبة فقط) لكل تطبيق مكشوف للعامة.","تحقق أن قواعد WAF تغطي الهجمات الشائعة (حقن SQL وXSS) وأنها محدّثة.","راجع سجلات WAF لآخر شهر للتأكد من حجب الهجمات.","تأكد أنه لا يمكن الوصول لأي تطبيق عام بتجاوز WAF مباشرة إلى عنوان الخادم."],
+ o:"الخدمات المصرفية الرقمية / فريق الأمن",
+ j:"الخدمات المصرفية عبر الإنترنت مكشوفة مباشرة للمهاجمين حول العالم. ثغرة حقن SQL واحدة قد تكشف بيانات حسابات كل العملاء.",
+ lec:"المحاضرة 8 – هجمات الشبكات"},
+"NET-06":{t:"الوصول عن بُعد والوصول الإداري مشفّر ويستخدم MFA ومقيَّد.",
+ q:"كيف يتصل الموظفون ومسؤولو تقنية المعلومات عن بُعد؟ هل كل وصول عن بُعد وإداري مشفّر (VPN، SSH)، وهل البروتوكولات القديمة مثل Telnet معطّلة؟",
+ a:["افحص أجهزة الشبكة والخوادم بحثاً عن Telnet وFTP وواجهات إدارة HTTP وعطّلها.","تأكد أن VPN يتطلب MFA ويستخدم تشفيراً حديثاً.","تأكد أن الوصول الإداري يمر عبر خادم وسيط (Jump server) وليس مباشرة من الحواسيب المحمولة.","راجع قائمة المسموح لهم بالوصول عن بُعد وأزل من لا حاجة له."],
+ o:"البنية التحتية لتقنية المعلومات",
+ j:"يرسل Telnet وHTTP غير المشفّر كلمات مرور المسؤولين كنص واضح يمكن لأي متنصت قراءته. والوصول عن بُعد نقطة دخول مفضلة لعصابات برمجيات الفدية.",
+ lec:"المحاضرتان 6 و7 – القنوات الآمنة (TLS / SSH)"},
+"DAT-01":{t:"البيانات مصنّفة، والبنك يحتفظ فقط بما يحتاجه.",
+ q:"هل يوجد نظام لتصنيف البيانات (عام / داخلي / سري / مقيّد)؟ هل توجد سياسة احتفاظ تحدد مدة حفظ بيانات العملاء والبطاقات، وهل تُطبَّق؟",
+ a:["احصل على سياسة التصنيف وتأكد أن بيانات العملاء الشخصية وبيانات البطاقات مصنّفة \"مقيّدة\" أو ما يعادلها.","حدّد أماكن تخزين بيانات البطاقات (قواعد البيانات، المجلدات المشتركة، البريد) بأداة اكتشاف البيانات.","احذف بيانات البطاقات التي تجاوزت فترة الاحتفاظ.","تأكد أن بيانات الشريط المغناطيسي الكاملة وCVV2 وكتل الرقم السري لا تُخزَّن أبداً بعد التفويض."],
+ o:"حوكمة البيانات / الامتثال",
+ j:"لا يمكنك حماية بيانات لا تعرف بوجودها. والبيانات التي لم يعد البنك يحتاجها خطر خالص: ما لا يُخزَّن لا يُسرق.",
+ lec:"المحاضرة 1 – دورة حياة البيانات"},
+"DAT-02":{t:"أرقام البطاقات وبيانات العملاء المخزنة مشفّرة أو مُرمَّزة.",
+ q:"كيف تُحمى أرقام البطاقات (PAN) وبيانات العملاء الحساسة عند تخزينها في قواعد البيانات والنسخ الاحتياطية والملفات؟ ما الخوارزمية ونمط التشغيل المستخدمان؟",
+ a:["استعلم عن عينة من الجداول التي تحتوي أرقام البطاقات: يجب أن تكون مشفّرة أو مُرمَّزة أو مقتطعة، وليست نصاً واضحاً أبداً.","تأكد أن الخوارزمية قوية (مثل AES-256 بنمط GCM أو CBC، وليس ECB أو DES).","تحقق أن تشفير القرص بالكامل ليس الحماية الوحيدة لأرقام البطاقات على الخوادم.","تحسين: استبدل أرقام البطاقات برموز في الأنظمة غير المختصة بالدفع (CRM، مركز الاتصال)."],
+ o:"فريق قواعد البيانات / هندسة الأمن",
+ j:"إذا نسخ المهاجمون قاعدة البيانات، فإن التشفير أو الترميز يجعل البيانات عديمة الفائدة لهم. والخيارات الضعيفة مثل نمط ECB تكشف أنماط البيانات.",
+ lec:"المحاضرة 2 – الترميز (Tokenization)؛ المحاضرتان 3 و4 – التشفير الكتلي وأنماطه (ECB مقابل CBC)"},
+"DAT-03":{t:"أرقام البطاقات مخفية على الشاشات، ولا تُستخدم بيانات عملاء حقيقية في الاختبار.",
+ q:"عندما يبحث موظفو مركز الاتصال أو الفروع عن عميل، هل يرون رقم البطاقة كاملاً؟ هل يستخدم المطورون والمختبرون بيانات عملاء حقيقية في بيئات الاختبار؟",
+ a:["سجّل الدخول كموظف مركز اتصال وتحقق أن أرقام البطاقات تظهر مخفية (أول ستة وآخر أربعة أرقام فقط).","اجمع الأدوار التي ترى رقم البطاقة كاملاً وتأكد من وجود حاجة عمل لكل منها.","افحص قواعد بيانات الاختبار وUAT بحثاً عن بيانات عملاء حقيقية.","استخدم الإخفاء (الاستبدال، الخلط، الإلغاء) قبل نسخ بيانات الإنتاج إلى الاختبار."],
+ o:"مالكو التطبيقات / فريق التطوير",
+ j:"معظم الموظفين لا يحتاجون رقم البطاقة كاملاً لأداء عملهم. وبيئات الاختبار عادة أضعف أمنياً، فالبيانات الحقيقية فيها هدف سهل.",
+ lec:"المحاضرة 2 – أساليب إخفاء البيانات"},
+"DAT-04":{t:"مفاتيح التشفير تُولَّد وتُخزَّن في وحدة HSM وتُدوَّر حسب جدول.",
+ q:"أين تُحفظ مفاتيح تشفير بيانات البطاقات والأرقام السرية؟ من يستطيع الوصول إليها، وكم مرة تُدوَّر؟",
+ a:["تأكد أن المفاتيح تُولَّد وتُخزَّن في وحدة أمن الأجهزة (HSM)، وليس في ملفات الإعداد أو الشيفرة.","احصل على جرد المفاتيح مع فترة صلاحية محددة لكل مفتاح ودليل على آخر تدوير.","تحقق أن أمناء المفاتيح محددون بالاسم وأنه لا يملك شخص واحد المفتاح كاملاً (المعرفة المجزأة / الرقابة المزدوجة).","تأكد من وجود عملية لإلغاء المفتاح واستبداله عند الاشتباه في اختراقه."],
+ o:"هندسة الأمن / عمليات البطاقات",
+ j:"قوة التشفير تساوي قوة حماية المفتاح. إذا وُضع المفتاح بجانب البيانات يحصل المهاجم على الاثنين ولا يضيف التشفير شيئاً.",
+ lec:"المحاضرتان 4 و7 – إدارة المفاتيح باستخدام HSM (التوليد، التدوير، الإلغاء، التخزين)"},
+"DAT-05":{t:"كل البيانات أثناء النقل تستخدم TLS حديثاً وخوارزميات قوية، والبروتوكولات الضعيفة معطّلة.",
+ q:"ما إصدارات TLS ومجموعات التشفير المفعّلة على الخدمات المصرفية عبر الإنترنت وواجهات API والروابط الداخلية مع معالج البطاقات؟ متى رُوجعت آخر مرة؟",
+ a:["افحص النقاط العامة: يُسمح فقط بـ TLS 1.2 و1.3، مع تعطيل SSL وTLS 1.0/1.1.","تأكد من إزالة الخوارزميات الضعيفة (RC4، 3DES، MD5، توقيعات SHA-1).","تحقق أن الشهادات صادرة من جهة موثوقة وغير منتهية وتُتابع لتجديدها.","تأكد أن الروابط الداخلية التي تنقل بيانات البطاقات (مثل محوّل البطاقات) مشفّرة أيضاً، ويُفضَّل بـ TLS متبادل."],
+ o:"فريق الشبكات / هندسة الأمن",
+ j:"بيانات البطاقات وبيانات الدخول تعبر شبكات لا يتحكم فيها البنك. والبروتوكولات والخوارزميات القديمة لها هجمات معروفة تسمح بالتنصت أو التلاعب.",
+ lec:"المحاضرات 5–7 – TLS والشهادات ودوال التجزئة (ضعف MD5/SHA-1) وRC4"},
+"DAT-06":{t:"الأقراص والوسائط والأوراق القديمة التي تحتوي بيانات العملاء تُتلف بأمان.",
+ q:"ماذا يحدث للأقراص الصلبة وأشرطة النسخ الاحتياطي وأجهزة الصراف القديمة والملفات الورقية عند انتهاء الحاجة إليها؟ هل يُوثَّق الإتلاف؟",
+ a:["احصل على إجراء التخلص من الوسائط وآخر 3 شهادات إتلاف.","تأكد أن الأسلوب يناسب الوسيط: الكتابة فوق البيانات أو المسح التشفيري لإعادة الاستخدام، وإزالة المغناطيسية أو التمزيق للتخلص.","تحقق أن الأوراق التي تحتوي بيانات البطاقات تُفرم تقطيعاً متقاطعاً.","تأكد من مسح أقراص الطابعات وآلات التصوير المستأجرة قبل إعادتها."],
+ o:"عمليات تقنية المعلومات / إدارة المرافق",
+ j:"حذف الملفات لا يزيل البيانات فعلياً. والأقراص المباعة أو المرمية مصدر معروف لتسرب البيانات.",
+ lec:"المحاضرة 2 – التخلص الآمن (الكتابة فوق البيانات، إزالة المغناطيسية، الإتلاف، المسح التشفيري)"},
+"DAT-07":{t:"البيانات أثناء الاستخدام محمية من التهديدات الداخلية والتسرب.",
+ q:"ما الذي يمنع موظفاً من تصدير أو إرسال كميات كبيرة من بيانات العملاء بالبريد؟ هل تتم المعالجة الحساسة (مثل الأرقام السرية) داخل أجهزة محمية؟",
+ a:["تحقق أن قواعد منع تسرب البيانات (DLP) تنبّه عند إرسال بيانات العملاء بالبريد أو رفعها على الويب أو نسخها على USB.","تأكد من حظر وسائط USB على أجهزة الفروع والمكاتب الخلفية.","تأكد أن إجراءات المستخدمين المميزين على بيانات العملاء تُسجَّل وتُراجع.","تأكد أن معالجة الأرقام السرية تتم فقط داخل HSM أو بيئة تنفيذ موثوقة (TEE)."],
+ o:"فريق الأمن",
+ j:"يجب فك تشفير البيانات لاستخدامها، وفي هذه اللحظة يستطيع الموظفون من الداخل والبرمجيات الخبيثة الاستيلاء عليها. تسريب قوائم العملاء من الداخل حادث شائع في البنوك.",
+ lec:"المحاضرة 9 – البيانات أثناء الاستخدام والتهديدات الداخلية وTEE"},
+"VUL-01":{t:"يوجد جرد كامل ومحدّث للأجهزة والبرمجيات والأنظمة ضمن النطاق.",
+ q:"هل لديكم جرد كامل للخوادم والحواسيب وأجهزة الصراف وأجهزة الشبكة والبرمجيات مع مالك لكل منها؟ ما الأنظمة الخاضعة لنطاق PCI؟",
+ a:["قارن جرد الأصول بفحص اكتشاف للشبكة واجمع الأجهزة الموجودة على الشبكة وغير المدرجة في الجرد.","تأكد أن لكل أصل مالكاً وتصنيفاً لأهميته.","حدّد المكونات الخاضعة لنطاق PCI DSS مع وصف وظيفة كل منها.","ضع مطابقة ربع سنوية بين الجرد ونتائج الفحص."],
+ o:"إدارة أصول تقنية المعلومات",
+ j:"لا يمكنك تحديث أو مراقبة أو حماية ما لا تعرف بوجوده. والأجهزة غير المعروفة (Shadow IT) غالباً هي نقطة الضعف التي يجدها المهاجمون أولاً.",
+ lec:"المحاضرة 1 – الأصول وثلاثية CIA"},
+"VUL-02":{t:"فحص الثغرات الداخلي والخارجي يُجرى كل ربع سنة على الأقل.",
+ q:"كم مرة يُجرى فحص الثغرات الداخلي والخارجي؟ من يراجع النتائج، وكيف تُتابع الثغرات الحرجة حتى إغلاقها؟",
+ a:["احصل على تقارير آخر 4 أرباع للفحص الداخلي والفحص الخارجي عبر ASV.","تحقق أن الثغرات العالية والحرجة عولجت وأن إعادة الفحص نظيفة.","تأكد أن الفحص يغطي كل نطاقات العناوين في الجرد، بما فيها الفروع وأجهزة الصراف.","صنّف الثغرات الجديدة حسب الخطورة باستخدام مصادر الموردين واستخبارات التهديدات."],
+ o:"إدارة الثغرات / فريق الأمن",
+ j:"يفحص المهاجمون البنوك باستمرار بحثاً عن نقاط ضعف معروفة. الفحص المنتظم يكشفها أولاً لتُعالج قبل استغلالها.",
+ lec:"المحاضرة 1 – الثغرات والتهديدات"},
+"VUL-03":{t:"التحديثات الأمنية الحرجة تُثبَّت خلال شهر واحد.",
+ q:"ما الإطار الزمني لتثبيت تحديثات الثغرات الحرجة؟ هل يمكنكم عرض مستوى التحديثات لخوادم النظام المصرفي وأجهزة الموظفين وأجهزة الصراف؟",
+ a:["استخرج تقرير امتثال التحديثات واجمع الأنظمة التي ينقصها تحديث حرج أقدم من 30 يوماً.","تأكد من الإطار الزمني الموثّق: الحرجة خلال 30 يوماً، وطوارئ للثغرات المستغلة فعلياً.","تحقق أن التحديثات تُختبر قبل الإنتاج وأن اعتماد التغيير مسجّل.","للأنظمة التي لا يمكن تحديثها، وثّق ضوابط تعويضية (العزل، مراقبة إضافية)."],
+ o:"عمليات تقنية المعلومات",
+ j:"معظم الهجمات الناجحة تستغل ثغرات صدر لها تحديث بالفعل. التحديث البطيء يترك أبواباً معروفة مفتوحة.",
+ lec:"المحاضرة 1 – الثغرات"},
+"VUL-04":{t:"اختبارات الاختراق الداخلية والخارجية تُجرى سنوياً.",
+ q:"متى أُجري آخر اختبار اختراق للأنظمة الداخلية والخارجية؟ هل أجراه مختبر مستقل، وهل عولجت النتائج؟",
+ a:["احصل على أحدث تقارير اختبار الاختراق الداخلي والخارجي (خلال 12 شهراً).","تأكد أن المختبر مستقل عن الفريق الذي يدير الأنظمة.","تحقق أن لكل نتيجة عالية موعداً للمعالجة وأُعيد اختبارها.","اشترط اختباراً جديداً بعد التغييرات الكبيرة (مثل إصدار جديد لتطبيق الهاتف)."],
+ o:"فريق الأمن",
+ j:"أدوات الفحص تجد المشكلات المعروفة، أما مختبرو الاختراق فيربطون نقاط الضعف معاً كما يفعل المهاجم الحقيقي ليظهروا الأثر الفعلي.",
+ lec:"المحاضرة 8 – هجمات الشبكات"},
+"VUL-05":{t:"الخوادم والأجهزة تتبع إعداداً أساسياً مُقوّى.",
+ q:"هل لديكم معايير تقوية (إعدادات أساسية آمنة) للخوادم وقواعد البيانات وأجهزة الشبكة وأجهزة الصراف؟ كيف تكتشفون الانحراف عن هذه الإعدادات؟",
+ a:["احصل على معايير التقوية وتأكد أنها تتبع مرجعاً معتمداً (مثل CIS Benchmarks).","افحص عينة من 5 خوادم مقابل الإعداد الأساسي: إزالة الحسابات الافتراضية وإيقاف الخدمات غير المستخدمة.","تأكد أن أداة مراقبة الإعدادات تنبّه عند التغييرات غير المصرح بها.","راجع الإعدادات الأساسية وحدّثها سنوياً على الأقل."],
+ o:"البنية التحتية لتقنية المعلومات",
+ j:"الإعدادات الافتراضية مصممة لسهولة التشغيل وليس للأمن. والخدمات غير الضرورية والحسابات الافتراضية توسّع سطح الهجوم.",
+ lec:"المحاضرة 2 – تأمين البيانات المخزنة"},
+"VUL-06":{t:"برامج مكافحة البرمجيات الخبيثة / EDR تعمل على كل الخوادم والأجهزة وأجهزة الصراف ومحدّثة.",
+ q:"هل برامج مكافحة البرمجيات الخبيثة أو EDR مثبتة على كل جهاز وخادم وجهاز صراف؟ هل التواقيع تُحدَّث تلقائياً، ومن يستجيب للتنبيهات؟",
+ a:["قارن عدد الأجهزة في لوحة EDR بجرد الأصول واكتشف الأجهزة غير المحمية.","تأكد من تفعيل التحديث التلقائي وأن أي جهاز ليس متأخراً عن التحديث أكثر من أيام قليلة.","تأكد أن المستخدمين لا يستطيعون تعطيل البرنامج.","لأجهزة الصراف، تأكد من استخدام القائمة البيضاء للتطبيقات إذا كان EDR الكامل غير مدعوم."],
+ o:"العمليات الأمنية",
+ j:"برمجيات الفدية وأحصنة طروادة المصرفية هي أهم تهديدات البرمجيات الخبيثة للبنوك. خادم واحد غير محمي قد يكون بداية هجوم فدية كامل.",
+ lec:"المحاضرة 2 – EDR / XDR؛ المحاضرة 9 – البرمجيات الخبيثة"},
+"VUL-07":{t:"لا توجد برمجيات منتهية الدعم في الأنظمة الحرجة.",
+ q:"هل توجد أنظمة تعمل ببرمجيات توقف المورّد عن دعمها، مثل إصدارات Windows القديمة على أجهزة الصراف أو خوادم مصرفية قديمة؟",
+ a:["استخدم الجرد لحصر كل أنظمة التشغيل والبرمجيات التي انتهى دعمها من المورّد.","ضع خطة استبدال بمواعيد وميزانية لكل منها.","إلى حين الاستبدال: اعزلها على الشبكة وأضف مراقبة إضافية.","احصل على قبول رسمي للمخاطر من الإدارة لكل ما لا يمكن استبداله حالياً."],
+ o:"إدارة أصول تقنية المعلومات / قيادة تقنية المعلومات",
+ j:"البرمجيات غير المدعومة لا تحصل على تحديثات أمنية، فتبقى كل ثغرة جديدة مفتوحة للأبد. وأجهزة الصراف بإصدارات Windows القديمة هدف معروف لبرمجيات Jackpotting.",
+ lec:"المحاضرة 1 – الثغرات"},
+"IRC-01":{t:"السجلات الأمنية مفعّلة ومتزامنة الوقت وتُحفظ 12 شهراً.",
+ q:"هل سجلات التدقيق مفعّلة على النظام المصرفي وأنظمة البطاقات والخوادم وأجهزة الشبكة؟ هل الساعات متزامنة، وكم مدة حفظ السجلات؟",
+ a:["تحقق من عينة أنظمة أنها تسجّل عمليات الدخول والإجراءات الإدارية والوصول إلى بيانات البطاقات.","تأكد أن كل الأنظمة تزامن الوقت مع مصدر NTP داخلي.","تأكد أن السجلات تُحفظ 12 شهراً، مع إتاحة آخر 3 أشهر للبحث فوراً.","تأكد أن السجلات محمية من التعديل أو الحذف (مرسلة إلى خادم مركزي/SIEM)."],
+ o:"العمليات الأمنية",
+ j:"بدون سجلات لا يستطيع البنك التحقيق في الاختراق أو إثبات ما حدث للجهات الرقابية. والساعات غير المتزامنة تجعل إعادة بناء تسلسل الهجوم مستحيلة.",
+ lec:"المحاضرة 2 – المراقبة والتدقيق"},
+"IRC-02":{t:"السجلات تُراقب يومياً من مركز عمليات أمنية باستخدام SIEM.",
+ q:"من يراجع السجلات الأمنية وكم مرة؟ هل لديكم نظام SIEM ومركز عمليات أمنية يعمل على مدار الساعة (داخلي أو خارجي)؟",
+ a:["تأكد أن نظام SIEM يجمع السجلات من كل الأنظمة الحرجة.","تحقق أن الأحداث الأمنية تُراجع يومياً على الأقل مع دليل (تذاكر، تقارير).","راجع حالات التنبيه: كثرة محاولات الدخول الفاشلة، دخول مسؤول في الثالثة فجراً، تصدير كميات كبيرة من البيانات.","خذ عينة من 5 تنبيهات حديثة وتحقق من زمن الاستجابة."],
+ o:"مركز العمليات الأمنية",
+ j:"السجلات التي لا يقرؤها أحد لا توقف الهجمات. المهاجمون يبقون في الشبكات أسابيع أحياناً، والمراقبة اليومية هي ما يكشفهم مبكراً.",
+ lec:"المحاضرة 2 – SIEM وEDR / NDR / XDR"},
+"IRC-03":{t:"توجد خطة مكتوبة للاستجابة للحوادث بأدوار واضحة.",
+ q:"هل لديكم خطة موثقة للاستجابة للحوادث؟ هل تحدد من يقود، وكيف تُصنَّف الحوادث، ومتى يجب إبلاغ البنك المركزي وشبكات البطاقات والعملاء؟",
+ a:["احصل على خطة الاستجابة وتحقق أنها تغطي: الأدوار، مستويات الخطورة، الاحتواء، التعامل مع الأدلة، التواصل.","تأكد من تضمين خطوات وجهات الاتصال للإبلاغ التنظيمي وإبلاغ شبكات البطاقات.","تحقق من وجود أدلة تشغيل للسيناريوهات الرئيسية: الفدية، اختراق بيانات البطاقات، DDoS، الاحتيال الداخلي.","تأكد أن الخطة تشمل التنبيهات القادمة من SIEM وIDS وEDR."],
+ o:"مدير أمن المعلومات / فريق الأمن",
+ j:"في الساعات الأولى من الاختراق يسبب الارتباك أكبر الضرر. الخطة الواضحة تقلل التوقف وفقدان البيانات والعقوبات التنظيمية.",
+ lec:"المحاضرة 1 – أهداف الأمن (التوافر)"},
+"IRC-04":{t:"خطة الاستجابة للحوادث تُختبر سنوياً والفريق مدرَّب.",
+ q:"متى اختبرتم خطة الاستجابة للحوادث آخر مرة (مثل تمرين محاكاة نظري)؟ هل سُجلت الدروس المستفادة وحُدّثت الخطة؟",
+ a:["اطلب تاريخ وسيناريو وتقرير آخر اختبار (خلال 12 شهراً).","تأكد أن أعضاء فريق الاستجابة تلقوا تدريباً خلال العام الماضي.","تحقق من إنجاز الإجراءات الناتجة عن آخر اختبار أو حادث فعلي.","نفّذ تمرين محاكاة نظري مع الإدارة على سيناريو برمجيات الفدية."],
+ o:"مدير أمن المعلومات / فريق الأمن",
+ j:"الخطة التي لم تُختبر أبداً تفشل عادة في الحادث الحقيقي: أرقام هواتف خاطئة، أدوار غير واضحة، صلاحيات ناقصة.",
+ lec:"المحاضرة 1 – التوافر"},
+"IRC-05":{t:"النسخ الاحتياطية مشفّرة ومحفوظة خارج الشبكة، واستعادتها مُختبرة.",
+ q:"كيف تُنسخ بيانات النظام المصرفي والعملاء احتياطياً؟ هل توجد نسخة واحدة على الأقل خارج الشبكة أو غير قابلة للتعديل حتى لا تصل إليها برمجيات الفدية؟ متى اختبرتم استعادة كاملة آخر مرة؟",
+ a:["تأكد من اتباع قاعدة 3-2-1 مع نسخة واحدة على الأقل خارج الشبكة أو غير قابلة للتعديل.","تأكد أن النسخ الاحتياطية مشفّرة وأن المفاتيح محفوظة بشكل منفصل.","اطلب تقرير آخر اختبار استعادة للنظام المصرفي متضمناً الوقت المستغرق.","قيّد من يستطيع حذف النسخ الاحتياطية واشترط MFA لوحدات تحكم النسخ الاحتياطي."],
+ o:"عمليات تقنية المعلومات",
+ j:"تستهدف عصابات الفدية النسخ الاحتياطية أولاً. إذا شُفّرت النسخ الاحتياطية أيضاً فلن يبقى أمام البنك إلا الدفع أو فقدان البيانات.",
+ lec:"المحاضرة 2 – البيانات المخزنة (البيانات المؤرشفة واللقطات)"},
+"IRC-06":{t:"يمكن استعادة النظام المصرفي ضمن RTO/RPO المتفق عليهما، والتعافي من الكوارث مُختبر.",
+ q:"ما أهداف زمن الاستعادة (RTO) ونقطة الاستعادة (RPO) للنظام المصرفي والبطاقات والخدمات عبر الإنترنت؟ هل يوجد موقع للتعافي من الكوارث، ومتى اختُبر التحويل إليه آخر مرة؟",
+ a:["احصل على تحليل أثر الأعمال مع RTO/RPO لكل خدمة حرجة.","اطلب نتائج آخر اختبار تحويل إلى موقع التعافي وقارن زمن الاستعادة الفعلي بـ RTO.","تأكد أن الضوابط الأمنية (الجدران النارية، التسجيل، MFA) تعمل أيضاً في موقع التعافي.","عالج الثغرات التي ظهرت في الاختبار وحدد موعد الاختبار التالي."],
+ o:"عمليات تقنية المعلومات / استمرارية الأعمال",
+ j:"يتوقع العملاء خدمات مصرفية على مدار الساعة. الانقطاع الطويل يسبب خسائر مالية وإجراءات تنظيمية وضرراً بالسمعة.",
+ lec:"المحاضرة 1 – التوافر"},
+"VEN-01":{t:"توجد قائمة بكل الموردين الذين يتعاملون مع بيانات البنك أو أنظمته.",
+ q:"هل لديكم قائمة كاملة بالأطراف الخارجية التي تخزن أو تعالج أو تصل إلى بيانات العملاء أو البطاقات (معالج البطاقات، مورّد النظام المصرفي، مزودو السحابة، الدعم الفني)؟",
+ a:["احصل على سجل الموردين وتأكد أنه يوضح البيانات أو الأنظمة التي يصل إليها كل مورّد.","قارنه بالحسابات الدائنة وقواعد الجدار الناري لاكتشاف موردين غير مدرجين.","صنّف كل مورّد حسب الخطورة (حرج / عالٍ / متوسط / منخفض).","عيّن مالكاً من جانب البنك لكل مورّد حرج."],
+ o:"المشتريات / مخاطر الأطراف الخارجية",
+ j:"كثير من الاختراقات الكبرى بدأت عند أحد الموردين. لا يستطيع البنك إدارة مخاطر الموردين دون معرفة من هم.",
+ lec:"المحاضرة 1 – مصادر التهديد"},
+"VEN-02":{t:"يُفحص أمن الموردين الجدد قبل التعاقد.",
+ q:"قبل التعاقد مع مورّد جديد لتقنية المعلومات أو الدفع، هل تقيّمون أمنه (استبيان، شهادات مثل ISO 27001 أو PCI AOC أو SOC 2)؟",
+ a:["احصل على إجراء تأهيل الموردين وتأكد أنه يتضمن خطوة تقييم أمني.","خذ عينة من 3 موردين حديثين وتحقق أن التقييم تم قبل العقد.","اطلب أدلة: شهادة ISO 27001 أو شهادة امتثال PCI DSS (AOC) أو تقرير SOC 2.","امنع تأهيل الموردين الحرجين حتى يوافق فريق الأمن."],
+ o:"المشتريات / فريق الأمن",
+ j:"بعد التوقيع يصبح نفوذ البنك أقل بكثير. العناية الواجبة تكشف الموردين الضعفاء قبل اتصالهم بأنظمة البنك.",
+ lec:"المحاضرة 1 – المخاطر"},
+"VEN-03":{t:"العقود تتضمن متطلبات أمنية وتقسيماً واضحاً للمسؤوليات.",
+ q:"هل تنص عقود الموردين على التزاماتهم الأمنية ومهلة الإبلاغ عن الاختراق وحق التدقيق، وأي متطلبات PCI يتحمل المورّد مسؤوليتها؟",
+ a:["راجع عقود أهم 5 موردين حرجين بحثاً عن البنود الأمنية.","تأكد أن كلاً منها يتضمن مهلة الإبلاغ عن الاختراق وحق التدقيق.","أعدّ مصفوفة مسؤوليات: أي الضوابط يديرها المورّد، وأيها يديرها البنك، وأيها مشترك.","أضف البنود الناقصة عند التجديد القادم."],
+ o:"الشؤون القانونية / المشتريات",
+ j:"إذا لم تُكتب الواجبات الأمنية في العقد فلا وسيلة لدى البنك لفرضها ولا وضوح عند حدوث مشكلة.",
+ lec:"المحاضرة 1 – المخاطر"},
+"VEN-04":{t:"يُراقب أمن الموردين سنوياً، وليس عند التأهيل فقط.",
+ q:"كيف تتحققون من استمرار أمن الموردين الحرجين وامتثالهم بعد التأهيل؟ هل تجمعون شهادة PCI AOC أو تقارير التدقيق كل عام؟",
+ a:["تأكد من وجود مراجعة سنوية لحالة امتثال كل مورّد حرج.","تحقق من وجود شهادات امتثال سارية وغير منتهية في الملف.","تابع الحوادث التي يبلّغ عنها الموردون ومخالفات اتفاقيات مستوى الخدمة.","صعّد الموردين الذين انتهى امتثالهم إلى لجنة المخاطر."],
+ o:"مخاطر الأطراف الخارجية",
+ j:"المورّد الذي كان آمناً قبل عامين قد لا يكون كذلك اليوم. المراقبة المستمرة تكشف التغيرات في أمنه.",
+ lec:"المحاضرة 1 – المخاطر"},
+"VEN-05":{t:"وصول الموردين عن بُعد مفعّل عند الحاجة فقط، مع MFA ومراقبة.",
+ q:"كيف يتصل الموردون للدعم عن بُعد؟ هل حساباتهم مفعّلة دائماً أم عند الحاجة فقط؟ هل تُراقب جلساتهم؟",
+ a:["اجمع كل حسابات وصول الموردين عن بُعد وتحقق إن كان أي منها مفعّلاً بشكل دائم.","فعّل حسابات الموردين فقط خلال نافذة الدعم المعتمدة ثم عطّلها.","اشترط MFA ومرّر وصول الموردين عبر خادم وسيط مراقَب أو أداة PAM مع تسجيل الجلسات.","تأكد أن الموردين يستخدمون حسابات بأسماء أشخاص، وليس حساباً مشتركاً واحداً."],
+ o:"البنية التحتية لتقنية المعلومات / فريق الأمن",
+ j:"حسابات الموردين المفعّلة دائماً نقطة دخول معروفة للمهاجمين، الذين يسرقون بيانات اعتماد المورّد ويدخلون مباشرة إلى البنك.",
+ lec:"المحاضرة 2 – التحكم في الوصول"},
+"VEN-06":{t:"الموردون الحرجون جزء من خطة البنك للاستجابة للحوادث.",
+ q:"إذا تعرض معالج البطاقات أو مورّد النظام المصرفي لاختراق، فما سرعة إبلاغكم؟ هل الموردون الحرجون مشمولون في خطة الاستجابة وتمارينها؟",
+ a:["تأكد أن العقود تحدد مهلة قصوى للإبلاغ عن حوادث المورّد.","أضف جهات اتصال الموردين ومسارات التصعيد إلى خطة الاستجابة للحوادث.","ادعُ مورّداً حرجاً واحداً على الأقل إلى تمرين المحاكاة القادم.","قيّم مخاطر سلسلة توريد البرمجيات التي يعتمد عليها البنك (التحديثات، المكتبات)."],
+ o:"مدير أمن المعلومات / مخاطر الأطراف الخارجية",
+ j:"أنظمة البنك والمورّد متصلة، فحادث لدى المورّد هو فعلياً حادث لدى البنك. والتأخر في التنسيق يضاعف الضرر.",
+ lec:"المحاضرة 1 – التهديدات"}
+};
+
+</script>
+<script>
+const KEY = "dmb-audit-v1", LKEY = "dmb-lang";
+let state = {}, LANG = "en";
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { state = {}; }
+try { LANG = localStorage.getItem(LKEY) || "en"; } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} };
+const st = id => (state[id] && state[id].s) || "none";
+const RISK = {High:0, Medium:1, Low:2};
+let domF = "", open = new Set();
+
+// ---------- language helpers ----------
+const EN_UI = {
+  total:"Total items", met:"Met", partial:"Partially met", notmet:"Not met", none:"Not assessed",
+  search:"Search items, questions or controls (e.g. MFA, 8.4.2, SC-7)…", allDomains:"All domains",
+  section:"Section", stdCtrl:"Standard & Control", question:"Audit Question", actions:"Associated Action Items",
+  riskSev:"Risk / Severity", urgency:"Urgency", owner:"Responsible", just:"Justification", course:"Course link",
+  notes:"Client response / notes", notesPh:"Record what the client said and any evidence shown…",
+  bMet:"✓ Met", bPartial:"◐ Partially met", bNot:"✗ Not met", bClear:"Clear", risk:"Risk",
+  noMatch:"No items match the current filters.", thItem:"Item", thGap:"Gap", thStatus:"Status", thRisk:"Risk",
+  thUrg:"Urgency", thOwner:"Owner", thActions:"Required actions", thStd:"Standards", client:"Client:",
+  emptyPlan:"No unresolved gaps yet. Mark items as <b>Not met</b> or <b>Partially met</b> on the checklist and they will appear here in priority order.",
+  pending:"Not yet assessed", srcClick:"click for source", whatReq:"What it requires (summary):", where:"Where to find it: ",
+  reset:"Reset audit", confirm:"Click again to confirm", lang:"العربية"
+};
+const STATIC_EN = {};
+document.querySelectorAll("[data-i18n]").forEach(el => STATIC_EN[el.dataset.i18n] = el.innerHTML);
+const AR_ON = () => LANG === "ar";
+const T = k => AR_ON() ? (AR.ui[k] ?? EN_UI[k] ?? STATIC_EN[k]) : (EN_UI[k] ?? STATIC_EN[k]);
+const F = (i, k) => AR_ON() && AR_ITEMS[i.id] ? AR_ITEMS[i.id][k] : i[k];
+const DN = k => AR_ON() ? AR.dom[k] : DOMAINS.find(d => d.k === k).n;
+const RL = r => AR_ON() ? AR.risk[r] : r;
+const UL = u => AR_ON() ? AR.urg[u] : URG[u];
+const RT = k => AR_ON() && AR_REF[k] ? AR_REF[k][0] : REF[k][1];
+const RS = k => AR_ON() && AR_REF[k] ? AR_REF[k][1] : REF[k][2];
+const SL = s => T(s);
+const refLabel = k => k.replace(/^SP /, "NIST 800-53 ").replace(/^CSF /, "NIST CSF ");
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = AR_ON() ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = T(el.dataset.i18n); });
+  document.querySelectorAll("[data-r]").forEach(el => { el.textContent = RL(el.dataset.r); });
+  document.getElementById("search").placeholder = T("search");
+  document.getElementById("langBtn").textContent = AR_ON() ? "English" : "العربية";
+  document.title = AR_ON() ? "قائمة تدقيق الأمن السيبراني – بنك دلتا ميريديان" : "Cybersecurity Audit Checklist – Delta Meridian Bank";
+  renderAll();
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function refChip(k){
+  if (!REF[k]) return "";
+  return `<span class="ref" data-ref="${esc(k)}" dir="ltr">${esc(refLabel(k))}
+    <span class="tip" dir="${AR_ON()?"rtl":"ltr"}"><b>${esc(RT(k))}</b><br>${esc(RS(k))}<br><i style="opacity:.75">${esc(SRC[REF[k][0]].name)} – ${esc(T("srcClick"))}</i></span></span>`;
+}
+
+function renderStats(){
+  const c = {met:0, partial:0, notmet:0, none:0};
+  ITEMS.forEach(i => c[st(i.id)]++);
+  document.getElementById("stats").innerHTML =
+    `<div class="stat"><b>${ITEMS.length}</b><span>${T("total")}</span></div>
+     <div class="stat"><b style="color:var(--met)">${c.met}</b><span>${T("met")}</span></div>
+     <div class="stat"><b style="color:var(--partial)">${c.partial}</b><span>${T("partial")}</span></div>
+     <div class="stat"><b style="color:var(--notmet)">${c.notmet}</b><span>${T("notmet")}</span></div>
+     <div class="stat"><b style="color:var(--muted)">${c.none}</b><span>${T("none")}</span></div>`;
+  document.getElementById("progress").style.width = ((ITEMS.length - c.none) / ITEMS.length * 100) + "%";
+}
+
+function renderChips(){
+  const all = [{k:""}].concat(DOMAINS);
+  document.getElementById("chips").innerHTML = all.map(d =>
+    `<span class="chip ${domF===d.k?"on":""}" data-d="${d.k}">${esc(d.k ? DN(d.k) : T("allDomains"))}${d.k?` (${ITEMS.filter(i=>i.d===d.k).length})`:""}</span>`).join("");
+}
+
+function matches(i){
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const rf = document.getElementById("riskF").value;
+  if (domF && i.d !== domF) return false;
+  if (rf && i.r !== rf) return false;
+  if (document.getElementById("hideMet").checked && st(i.id) === "met") return false;
+  if (q) {
+    const ar = AR_ITEMS[i.id] || {};
+    const hay = [i.id, i.t, i.q, i.j, i.o, i.lec, ...i.a, ...i.refs, ...i.refs.map(k => REF[k] ? REF[k][1] : ""),
+                 ar.t, ar.q, ar.j, ar.o, ...(ar.a||[])].join(" ").toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function renderList(){
+  let html = "";
+  DOMAINS.forEach(d => {
+    const items = ITEMS.filter(i => i.d === d.k && matches(i));
+    if (!items.length) return;
+    html += `<h2 class="dom">${esc(DN(d.k))}</h2>`;
+    items.forEach(i => {
+      const s = st(i.id), note = (state[i.id] && state[i.id].n) || "";
+      html += `<div class="item ${s} ${open.has(i.id)?"open":""}" id="it-${i.id}">
+        <div class="head" data-tog="${i.id}">
+          <div class="id" dir="ltr">${i.id}</div>
+          <div class="tl">${esc(F(i,"t"))}</div>
+          <div class="badges"><span class="b r-${i.r}">${T("risk")}: ${RL(i.r)}</span><span class="b u">${UL(i.u)}</span><span class="b s-${s}">${SL(s)}</span></div>
+        </div>
+        <div class="body">
+          <div class="row"><div class="lbl">${T("section")}</div>${esc(DN(d.k))}</div>
+          <div class="row"><div class="lbl">${esc(T("stdCtrl"))}</div>${i.refs.map(refChip).join("")}</div>
+          <div class="row"><div class="lbl">${T("question")}</div><div class="q">${esc(F(i,"q"))}</div></div>
+          <div class="row"><div class="lbl">${T("actions")}</div><ul>${F(i,"a").map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div class="row"><div class="lbl">${T("riskSev")}</div>${RL(i.r)} &nbsp;·&nbsp; <span class="lbl">${T("urgency")}</span> ${UL(i.u)} &nbsp;·&nbsp; <span class="lbl">${T("owner")}</span> ${esc(F(i,"o"))}</div>
+          <div class="row"><div class="lbl">${T("just")}</div>${esc(F(i,"j"))}</div>
+          <div class="row lec">${T("course")}: ${esc(F(i,"lec"))}</div>
+          <div class="row"><div class="lbl">${T("notes")}</div><textarea data-note="${i.id}" placeholder="${esc(T("notesPh"))}">${esc(note)}</textarea></div>
+          <div class="status">
+            <button class="met ${s==="met"?"on":""}" data-s="met" data-id="${i.id}">${T("bMet")}</button>
+            <button class="partial ${s==="partial"?"on":""}" data-s="partial" data-id="${i.id}">${T("bPartial")}</button>
+            <button class="notmet ${s==="notmet"?"on":""}" data-s="notmet" data-id="${i.id}">${T("bNot")}</button>
+            <button data-s="none" data-id="${i.id}">${T("bClear")}</button>
+          </div>
+        </div></div>`;
+    });
+  });
+  document.getElementById("list").innerHTML = html || `<div class="empty">${T("noMatch")}</div>`;
+}
+
+function sortedUnresolved(){
+  return ITEMS.filter(i => ["notmet","partial"].includes(st(i.id)))
+    .sort((a,b) => a.u - b.u || RISK[a.r] - RISK[b.r] || (st(a.id)==="notmet"?0:1) - (st(b.id)==="notmet"?0:1));
+}
+
+function renderPlan(){
+  const rows = sortedUnresolved();
+  document.getElementById("plan").innerHTML = rows.length ? `<table>
+    <tr><th>#</th><th>${T("thItem")}</th><th>${T("thGap")}</th><th>${T("thStatus")}</th><th>${T("thRisk")}</th><th>${T("thUrg")}</th><th>${T("thOwner")}</th><th>${T("thActions")}</th><th>${T("thStd")}</th></tr>
+    ${rows.map((i,n) => `<tr class="p${i.u}">
+      <td>${n+1}</td><td><b dir="ltr">${i.id}</b><br><span style="color:var(--muted);font-size:12px">${esc(DN(i.d))}</span></td>
+      <td>${esc(F(i,"t"))}${state[i.id]&&state[i.id].n?`<br><i style="color:var(--muted);font-size:12.5px">${T("client")} ${esc(state[i.id].n)}</i>`:""}</td>
+      <td>${SL(st(i.id))}</td><td><span class="b r-${i.r}">${RL(i.r)}</span></td><td>${UL(i.u)}</td><td>${esc(F(i,"o"))}</td>
+      <td><ul>${F(i,"a").map(x=>`<li>${esc(x)}</li>`).join("")}</ul></td>
+      <td style="font-size:12.5px" dir="ltr">${i.refs.map(esc).join("<br>")}</td></tr>`).join("")}
+  </table>` : `<div class="empty">${T("emptyPlan")}</div>`;
+
+  const pend = ITEMS.filter(i => st(i.id) === "none");
+  document.getElementById("pending").innerHTML = pend.length && pend.length < ITEMS.length
+    ? `<h3 style="margin-top:24px;color:var(--navy)">${T("pending")} (${pend.length})</h3><div class="note">${pend.map(i => `<span dir="ltr">${i.id}</span> – ${esc(F(i,"t"))}`).join("<br>")}</div>` : "";
+}
+
+function renderAll(){ renderStats(); renderChips(); renderList(); renderPlan(); }
+
+// ---------- events ----------
+document.getElementById("langBtn").onclick = () => {
+  LANG = AR_ON() ? "en" : "ar";
+  try { localStorage.setItem(LKEY, LANG); } catch(e) {}
+  applyLang();
+};
+document.addEventListener("click", e => {
+  const tab = e.target.closest(".tab");
+  if (tab) {
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t === tab));
+    document.getElementById("checklistView").style.display = tab.dataset.v === "checklist" ? "" : "none";
+    document.getElementById("planView").style.display = tab.dataset.v === "plan" ? "" : "none";
+    renderPlan(); return;
+  }
+  const chip = e.target.closest(".chip");
+  if (chip) { domF = chip.dataset.d; renderChips(); renderList(); return; }
+  const ref = e.target.closest(".ref");
+  if (ref) { showRef(ref.dataset.ref); e.stopPropagation(); return; }
+  const sb = e.target.closest(".status button");
+  if (sb) {
+    const id = sb.dataset.id;
+    state[id] = state[id] || {};
+    state[id].s = sb.dataset.s === "none" ? undefined : sb.dataset.s;
+    save(); renderStats(); renderList(); renderPlan(); return;
+  }
+  const head = e.target.closest("[data-tog]");
+  if (head) {
+    const id = head.dataset.tog;
+    open.has(id) ? open.delete(id) : open.add(id);
+    document.getElementById("it-" + id).classList.toggle("open");
+  }
+});
+document.addEventListener("input", e => {
+  if (e.target.dataset.note) {
+    const id = e.target.dataset.note;
+    state[id] = state[id] || {}; state[id].n = e.target.value; save();
+  }
+});
+["search","riskF","hideMet"].forEach(id => document.getElementById(id).addEventListener("input", renderList));
+document.getElementById("expandAll").onclick = () => { ITEMS.forEach(i => open.add(i.id)); renderList(); };
+document.getElementById("collapseAll").onclick = () => { open.clear(); renderList(); };
+document.getElementById("reset").onclick = () => {
+  const b = document.getElementById("reset");
+  if (b.dataset.armed) { delete b.dataset.armed; b.textContent = T("reset"); state = {}; save(); renderAll(); return; }
+  b.dataset.armed = 1; b.textContent = T("confirm");
+  setTimeout(() => { delete b.dataset.armed; b.textContent = T("reset"); }, 3000);
+};
+
+function showRef(k){
+  const r = REF[k], s = SRC[r[0]];
+  document.getElementById("mTitle").textContent = refLabel(k).replace(/^NIST 800-53 /, "NIST SP 800-53 ") + " – " + RT(k);
+  document.getElementById("mStd").textContent = s.name;
+  document.getElementById("mSum").innerHTML = "<b>" + T("whatReq") + "</b> " + esc(RS(k));
+  document.getElementById("mHow").textContent = T("where") + (AR_ON() ? AR.src[r[0]] : s.how);
+  document.getElementById("mLink").href = s.url;
+  document.getElementById("modalBg").classList.add("show");
+}
+function closeModal(){ document.getElementById("modalBg").classList.remove("show"); }
+document.getElementById("modalBg").addEventListener("click", e => { if (e.target.id === "modalBg") closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+document.getElementById("csv").onclick = () => {
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const head = AR_ON() ? ["الأولوية","البند","المجال","الثغرة","الحالة","الخطورة","الاستعجال","المسؤول","الإجراءات","المعايير","ملاحظات العميل"]
+                       : ["Priority","ID","Domain","Gap","Status","Risk","Urgency","Owner","Actions","Standards","Client notes"];
+  const lines = [head.map(q).join(",")];
+  sortedUnresolved().forEach((i,n) => lines.push([n+1, i.id, DN(i.d), F(i,"t"), SL(st(i.id)), RL(i.r), UL(i.u), F(i,"o"), F(i,"a").join(" | "), i.refs.join("; "), (state[i.id]&&state[i.id].n)||""].map(q).join(",")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\n")], {type:"text/csv"}));
+  a.download = "DMB_prioritized_action_plan.csv"; a.click();
+};
+
+applyLang();
+
+</script>
+</body>
+</html>
